@@ -33,6 +33,7 @@
                             50: '#fdfbf7',
                             100: '#f7f2e8',
                             200: '#ede3d1',
+                            300: '#dfd1b8',
                             500: '#c5a880',
                             600: '#a8895e',
                         },
@@ -52,9 +53,12 @@
             backdrop-filter: blur(10px);
         }
         .hero-gradient {
-            background: linear-gradient(135deg, rgba(15, 41, 30, 0.95) 0%, rgba(22, 101, 52, 0.90) 100%);
+            background: linear-gradient(135deg, rgba(15, 41, 30, 0.96) 0%, rgba(22, 101, 52, 0.92) 100%);
             background-size: cover;
             background-position: center;
+        }
+        .service-card-gradient {
+            background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
         }
         .custom-scrollbar::-webkit-scrollbar {
             width: 6px;
@@ -79,781 +83,937 @@
 </head>
 <body class="font-sans text-slateDark bg-sand-50 antialiased selection:bg-brand-500 selection:text-white">
 
-    <!-- Top Contact Bar -->
-    <div class="bg-brand-dark text-slate-200 text-xs py-2 px-3 sm:px-4 border-b border-brand-900">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-2">
-            <div class="flex items-center gap-3 text-center sm:text-left">
-                <span class="flex items-center gap-1"><i class="fa-solid fa-location-dot text-brand-500"></i> Löhne &amp; Umgebung</span>
-                <span class="hidden md:flex items-center gap-1"><i class="fa-solid fa-shield-check text-brand-500"></i> Kleinunternehmer § 19 UStG</span>
-            </div>
-            <div class="flex items-center gap-3 font-medium">
-                <a href="tel:+4915750155796" class="hover:text-brand-500 transition-colors flex items-center gap-1"><i class="fa-solid fa-phone text-brand-500"></i> +49 1575 0155796</a>
-                <a href="https://wa.me/4915750155796" target="_blank" class="hover:text-brand-500 transition-colors flex items-center gap-1"><i class="fa-brands fa-whatsapp text-green-400 text-sm"></i> WhatsApp</a>
-            </div>
+<!-- Top Contact Bar -->
+<div class="bg-brand-dark text-slate-200 text-xs py-2 px-3 sm:px-4 border-b border-brand-900">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-3 text-center sm:text-left">
+            <span class="flex items-center gap-1"><i class="fa-solid fa-location-dot text-brand-500"></i> Löhne &amp; Umgebung</span>
+            <span class="hidden md:flex items-center gap-1"><i class="fa-solid fa-shield-check text-brand-500"></i> Kleinunternehmer § 19 UStG</span>
+        </div>
+        <div class="flex items-center gap-3 font-medium">
+            <a href="tel:+4915750155796" class="hover:text-brand-500 transition-colors flex items-center gap-1"><i class="fa-solid fa-phone text-brand-500"></i> +49 1575 0155796</a>
+            <a href="https://wa.me/4915750155796" target="_blank" class="hover:text-brand-500 transition-colors flex items-center gap-1"><i class="fa-brands fa-whatsapp text-green-400 text-sm"></i> WhatsApp</a>
         </div>
     </div>
+</div>
 
-    <!-- Header -->
-    <header class="sticky top-0 z-40 glass-header border-b border-sand-200 shadow-sm transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16 sm:h-20">
-                <a href="#start" class="flex items-center gap-3">
-                    <img src="logo.png" alt="GGG Logo" class="h-10 sm:h-12 w-auto object-contain">
-                </a>
+<!-- Header -->
+<header class="sticky top-0 z-40 glass-header border-b border-sand-200 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16 sm:h-20">
+            <a href="#start" class="flex items-center gap-3">
+                <img src="logo.png" alt="GGG Logo" class="h-10 sm:h-12 w-auto object-contain">
+            </a>
 
-                <button id="nav-popup-open" class="bg-brand-700 hover:bg-brand-800 text-white p-2.5 sm:px-4 rounded-xl flex items-center gap-2 font-semibold text-xs sm:text-sm transition-all shadow-md">
-                    <i class="fa-solid fa-bars text-lg"></i>
-                    <span>Menü</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Fullscreen Nav Pop-up -->
-    <div id="nav-popup" class="hidden fixed inset-0 z-50 bg-brand-dark/95 backdrop-blur-md text-white flex flex-col justify-between p-6 sm:p-12 transition-all duration-300">
-        <div class="flex justify-between items-center max-w-7xl mx-auto w-full">
-            <div class="flex items-center gap-3">
-                <img src="logo.png" alt="GGG Logo" class="h-10 w-auto object-contain bg-white rounded-lg p-1">
-                <span class="font-heading font-bold text-base sm:text-lg text-white">GGG Giesbrecht</span>
-            </div>
-            <button id="nav-popup-close" class="p-2 text-slate-300 hover:text-white text-2xl sm:text-3xl focus:outline-none">
-                <i class="fa-solid fa-xmark"></i>
+            <button id="nav-popup-open" class="bg-brand-700 hover:bg-brand-800 text-white p-2.5 sm:px-4 rounded-xl flex items-center gap-2 font-semibold text-xs sm:text-sm transition-all shadow-md cursor-pointer">
+                <i class="fa-solid fa-bars text-lg"></i>
+                <span>Menü</span>
             </button>
         </div>
+    </div>
+</header>
 
-        <div class="max-w-2xl mx-auto w-full my-auto py-4">
-            <nav class="flex flex-col space-y-4 sm:space-y-6 text-center font-heading text-xl sm:text-3xl font-bold">
-                <a href="#start" onclick="closeNavPopup()" class="hover:text-brand-400 transition-colors">Startseite</a>
-                <a href="#leistungen" onclick="closeNavPopup()" class="hover:text-brand-400 transition-colors">Leistungen &amp; Extras</a>
-                <a href="#kalkulator" onclick="closeNavPopup()" class="hover:text-brand-400 transition-colors text-brand-300"><i class="fa-solid fa-calculator mr-2"></i> Preis-Orientierung</a>
-                <a href="#ueber-mich" onclick="closeNavPopup()" class="hover:text-brand-400 transition-colors">Über Mich</a>
-                <a href="#kontakt" onclick="closeNavPopup()" class="hover:text-brand-400 transition-colors">Kontakt</a>
-            </nav>
+<!-- Fullscreen Nav Pop-up -->
+<div id="nav-popup" class="hidden fixed inset-0 z-50 bg-brand-dark/95 backdrop-blur-md text-white flex flex-col justify-between p-6 sm:p-12 transition-all duration-300">
+    <div class="flex justify-between items-center max-w-7xl mx-auto w-full">
+        <div class="flex items-center gap-3">
+            <img src="logo.png" alt="GGG Logo" class="h-10 w-auto object-contain bg-white rounded-lg p-1">
+            <span class="font-heading font-bold text-base sm:text-lg text-white">GGG Giesbrecht</span>
         </div>
+        <button id="nav-popup-close" class="p-2 text-slate-300 hover:text-white text-2xl sm:text-3xl focus:outline-none cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
 
-        <div class="max-w-xl mx-auto w-full border-t border-white/10 pt-4 text-center">
-            <p class="text-xs text-slate-300 mb-3">Schnellkontakt vor Ort in Löhne &amp; Umgebung:</p>
-            <div class="flex flex-wrap justify-center gap-3 text-xs sm:text-sm font-semibold">
-                <a href="tel:+4915750155796" class="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-xl flex items-center gap-2">
-                    <i class="fa-solid fa-phone text-brand-400"></i> +49 1575 0155796
-                </a>
-                <a href="https://wa.me/4915750155796" target="_blank" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-xl flex items-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp
-                </a>
+    <div class="max-w-2xl mx-auto w-full my-auto py-4">
+        <nav class="flex flex-col space-y-4 sm:space-y-6 text-center font-heading text-xl sm:text-3xl font-bold">
+            <a href="#start" onclick="closeNavPopup()" class="hover:text-brand-400 transition-colors">Startseite</a>
+            <a href="#leistungen" onclick="closeNavPopup()" class="hover:text-brand-400 transition-colors">Leistungen &amp; Service</a>
+            <a href="#kalkulator" onclick="closeNavPopup()" class="hover:text-brand-400 transition-colors text-brand-300"><i class="fa-solid fa-calculator mr-2"></i> Preis-Orientierung</a>
+            <a href="#ueber-mich" onclick="closeNavPopup()" class="hover:text-brand-400 transition-colors">Über Mich</a>
+            <a href="#kontakt" onclick="closeNavPopup()" class="hover:text-brand-400 transition-colors">Kontakt</a>
+        </nav>
+    </div>
+
+    <div class="max-w-xl mx-auto w-full border-t border-white/10 pt-4 text-center">
+        <p class="text-xs text-slate-300 mb-3">Schnellkontakt vor Ort in Löhne &amp; Umgebung:</p>
+        <div class="flex flex-wrap justify-center gap-3 text-xs sm:text-sm font-semibold">
+            <a href="tel:+4915750155796" class="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-xl flex items-center gap-2">
+                <i class="fa-solid fa-phone text-brand-400"></i> +49 1575 0155796
+            </a>
+            <a href="https://wa.me/4915750155796" target="_blank" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-xl flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<section id="start" class="hero-gradient text-white py-12 sm:py-20 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-brand-500/20 backdrop-blur-md border border-brand-400/30 text-brand-200 px-3.5 py-1.5 rounded-full text-xs font-medium mb-4">
+                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                    Zuverlässiger Service in Löhne &amp; Umgebung
+                </div>
+
+                <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight mb-4">
+                    Rundum-Service für Haus, Garten &amp; Grundstück
+                </h1>
+
+                <p class="text-sm sm:text-base text-slate-200 font-light mb-6 leading-relaxed">
+                    Keine Zeit, beruflich eingespannt oder Unterstützung gesucht? Ob Rasen- und Heckenpflege, Außenreinigung, Möbelaufbau oder anfallende Handgriffe – ich packe zuverlässig, sauber und fair für Sie an.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-3 mb-6">
+                    <a href="#kalkulator" class="bg-brand-600 hover:bg-brand-500 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg text-center transition-all flex items-center justify-center gap-2 text-sm">
+                        <span>Preis-Orientierung berechnen</span>
+                        <i class="fa-solid fa-calculator"></i>
+                    </a>
+                    <a href="https://wa.me/4915750155796?text=Hallo%20Mike,%20ich%20habe%20eine%20Anfrage%20rund%20um%20Haus%20%26%20Grundst%C3%BCck." target="_blank" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 font-semibold px-6 py-3.5 rounded-xl text-center transition-all flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-brands fa-whatsapp text-green-400 text-base"></i>
+                        <span>WhatsApp Chat</span>
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap gap-3 text-xs font-medium text-slate-200 pt-2">
+                    <span class="bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10"><i class="fa-solid fa-check text-brand-400 mr-1"></i> Faire Festpreise &amp; Absprache</span>
+                    <span class="bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10"><i class="fa-solid fa-check text-brand-400 mr-1"></i> Alles aus einer Hand</span>
+                </div>
+            </div>
+
+            <!-- Edles weißes Badge für das transparente Logo -->
+            <div class="flex flex-col items-center justify-center">
+                <div class="bg-white p-6 sm:p-8 rounded-[2.5rem] shadow-2xl max-w-sm w-full mx-auto text-center border-4 border-white/20 relative group transform hover:scale-[1.02] transition-all">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-brand-700 text-white w-8 h-8 rounded-full flex items-center justify-center shadow-md text-xs">
+                        <i class="fa-solid fa-tree"></i>
+                    </div>
+                    <img src="logo.png" alt="GGG Logo" class="w-full h-auto object-contain py-2">
+                    <div class="mt-3 pt-3 border-t border-sand-200 flex justify-center gap-4 text-[11px] font-bold text-brand-800 uppercase tracking-wider">
+                        <span><i class="fa-solid fa-seedling text-brand-600 mr-1"></i> Garten</span>
+                        <span>•</span>
+                        <span><i class="fa-solid fa-house text-brand-600 mr-1"></i> Haus</span>
+                        <span>•</span>
+                        <span><i class="fa-solid fa-toolbox text-brand-600 mr-1"></i> Grundstück</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
+</section>
 
-    <!-- Hero Section -->
-    <section id="start" class="hero-gradient text-white py-12 sm:py-20 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+<!-- Vorteile (Kompakte Kacheln mit Slider auf Mobilgeräten) -->
+<section id="vorteile" class="py-6 sm:py-10 bg-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-5 sm:mb-8">
+            <span class="text-brand-700 font-semibold text-xs uppercase tracking-wider">Der GGG-Service</span>
+            <h2 class="font-heading text-lg sm:text-2xl font-bold text-slateDark mt-1">Entlastung für Sie &amp; Ihr Objekt</h2>
+            <div class="w-10 h-1 bg-brand-600 mx-auto mt-2 rounded-full"></div>
+            <p class="text-[11px] text-slate-400 mt-1 block sm:hidden"><i class="fa-solid fa-arrow-right-arrow-left mr-1"></i> Wischen für mehr</p>
+        </div>
+
+        <div class="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 overflow-x-auto sm:overflow-visible no-scrollbar pb-3 sm:pb-0 px-1 snap-x snap-mandatory">
+
+            <div class="bg-sand-50 p-3.5 sm:p-4 rounded-xl border border-sand-200 min-w-[235px] sm:min-w-0 snap-start shrink-0">
+                <div class="w-8 h-8 bg-brand-100 text-brand-700 rounded-lg flex items-center justify-center text-sm mb-2">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <h3 class="font-heading font-bold text-xs sm:text-sm text-slateDark mb-1">Ideal für Berufstätige</h3>
+                <p class="text-slate-600 text-[11px] leading-relaxed">Grundstück in Schuss trotz vollem Job.</p>
+            </div>
+
+            <div class="bg-sand-50 p-3.5 sm:p-4 rounded-xl border border-sand-200 min-w-[235px] sm:min-w-0 snap-start shrink-0">
+                <div class="w-8 h-8 bg-brand-100 text-brand-700 rounded-lg flex items-center justify-center text-sm mb-2">
+                    <i class="fa-solid fa-building-user"></i>
+                </div>
+                <h3 class="font-heading font-bold text-xs sm:text-sm text-slateDark mb-1">Für Vermieter</h3>
+                <p class="text-slate-600 text-[11px] leading-relaxed">Nicht vor Ort? Ich kümmere mich darum.</p>
+            </div>
+
+            <div class="bg-sand-50 p-3.5 sm:p-4 rounded-xl border border-sand-200 min-w-[235px] sm:min-w-0 snap-start shrink-0">
+                <div class="w-8 h-8 bg-brand-100 text-brand-700 rounded-lg flex items-center justify-center text-sm mb-2">
+                    <i class="fa-solid fa-hands-holding-child"></i>
+                </div>
+                <h3 class="font-heading font-bold text-xs sm:text-sm text-slateDark mb-1">Hilfe im Alltag</h3>
+                <p class="text-slate-600 text-[11px] leading-relaxed">Unterstützung für Senioren &amp; im Haushalt.</p>
+            </div>
+
+            <div class="bg-sand-50 p-3.5 sm:p-4 rounded-xl border border-sand-200 min-w-[235px] sm:min-w-0 snap-start shrink-0">
+                <div class="w-8 h-8 bg-brand-100 text-brand-700 rounded-lg flex items-center justify-center text-sm mb-2">
+                    <i class="fa-solid fa-toolbox"></i>
+                </div>
+                <h3 class="font-heading font-bold text-xs sm:text-sm text-slateDark mb-1">Alles aus einer Hand</h3>
+                <p class="text-slate-600 text-[11px] leading-relaxed">Vom Möbelaufbau bis zur Gartenpflege.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Kompakte, moderne Leistungsübersicht -->
+<section id="leistungen" class="py-10 sm:py-16 bg-sand-100/70 border-t border-sand-200 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-10">
+            <span class="inline-block bg-brand-100 text-brand-800 font-bold text-[11px] uppercase tracking-wider px-3 py-1 rounded-full mb-2">Leistungsspektrum</span>
+            <h2 class="font-heading text-xl sm:text-3xl font-bold text-slateDark">Alles, was rund um Haus &amp; Garten anfällt</h2>
+            <p class="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
+                Kein starrer Katalog – wir übernehmen genau die Arbeiten, für die Ihnen Zeit, Werkzeug oder eine helfende Hand fehlt.
+            </p>
+            <p class="text-[11px] text-slate-400 mt-1.5 block sm:hidden"><i class="fa-solid fa-arrow-right-arrow-left mr-1"></i> Wischen Sie durch die Bereiche</p>
+        </div>
+
+        <!-- 4 Kompakte Hauptbereiche (Horizontal Swipe auf Handy, 2x2 / 4er Grid auf Desktop) -->
+        <div class="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible no-scrollbar pb-3 sm:pb-0 px-1 snap-x snap-mandatory">
+
+            <!-- 1. Rasen & Außenflächen -->
+            <div class="service-card-gradient rounded-2xl p-5 shadow-md hover:shadow-xl border border-sand-200 border-t-4 border-t-brand-600 flex flex-col justify-between min-w-[265px] sm:min-w-0 snap-start shrink-0 transition-all duration-300 group">
                 <div>
-                    <div class="inline-flex items-center gap-2 bg-brand-500/20 backdrop-blur-md border border-brand-400/30 text-brand-200 px-3.5 py-1.5 rounded-full text-xs font-medium mb-4">
-                        <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
-                        Ihr zuverlässiger Alltagshelfer in Löhne &amp; Umgebung
-                    </div>
-                    
-                    <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight mb-4">
-                        Rundum-Service für Haus, Garten &amp; Grundstück
-                    </h1>
-                    
-                    <p class="text-sm sm:text-base text-slate-200 font-light mb-6 leading-relaxed">
-                        Keine Zeit, beruflich eingespannt oder Unterstützung gesucht? Ob Rasenpflege, Hecken schneiden, Möbel aufbauen oder Handgriffe im Haus – ich packe verlässlich und fair für Sie an.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row gap-3 mb-6">
-                        <a href="#kalkulator" class="bg-brand-600 hover:bg-brand-500 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg text-center transition-all flex items-center justify-center gap-2 text-sm">
-                            <span>Preis-Orientierung ansehen</span>
-                            <i class="fa-solid fa-calculator"></i>
-                        </a>
-                        <a href="https://wa.me/4915750155796?text=Hallo%20Mike,%20ich%20brauche%20Hilfe%20rund%20ums%20Haus." target="_blank" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 font-semibold px-6 py-3.5 rounded-xl text-center transition-all flex items-center justify-center gap-2 text-sm">
-                            <i class="fa-brands fa-whatsapp text-green-400 text-base"></i>
-                            <span>WhatsApp Chat</span>
-                        </a>
-                    </div>
-
-                    <div class="flex flex-wrap gap-3 text-xs font-medium text-slate-200 pt-2">
-                        <span class="bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10"><i class="fa-solid fa-check text-brand-400 mr-1"></i> Faire Festpreise &amp; Absprache</span>
-                        <span class="bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10"><i class="fa-solid fa-check text-brand-400 mr-1"></i> Schnell &amp; Pünktlich vor Ort</span>
-                    </div>
-                </div>
-
-                <!-- Edles weißes Badge für das transparente Logo -->
-                <div class="flex flex-col items-center justify-center">
-                    <div class="bg-white p-6 sm:p-8 rounded-[2.5rem] shadow-2xl max-w-sm w-full mx-auto text-center border-4 border-white/20 relative group transform hover:scale-[1.02] transition-all">
-                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-brand-700 text-white w-8 h-8 rounded-full flex items-center justify-center shadow-md text-xs">
-                            <i class="fa-solid fa-tree"></i>
-                        </div>
-                        <img src="logo.png" alt="GGG Logo" class="w-full h-auto object-contain py-2">
-                        <div class="mt-3 pt-3 border-t border-sand-200 flex justify-center gap-4 text-[11px] font-bold text-brand-800 uppercase tracking-wider">
-                            <span><i class="fa-solid fa-seedling text-brand-600 mr-1"></i> Garten</span>
-                            <span>•</span>
-                            <span><i class="fa-solid fa-house text-brand-600 mr-1"></i> Haus</span>
-                            <span>•</span>
-                            <span><i class="fa-solid fa-toolbox text-brand-600 mr-1"></i> Grundstück</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Vorteile (Kompakte Kacheln mit Slider auf Mobilgeräten) -->
-    <section id="vorteile" class="py-6 sm:py-10 bg-white overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-5 sm:mb-8">
-                <span class="text-brand-700 font-semibold text-xs uppercase tracking-wider">Der GGG-Service</span>
-                <h2 class="font-heading text-lg sm:text-2xl font-bold text-slateDark mt-1">Entlastung für Sie &amp; Ihr Objekt</h2>
-                <div class="w-10 h-1 bg-brand-600 mx-auto mt-2 rounded-full"></div>
-                <p class="text-[11px] text-slate-400 mt-1 block sm:hidden"><i class="fa-solid fa-arrow-right-arrow-left mr-1"></i> Wischen für mehr</p>
-            </div>
-
-            <div class="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 overflow-x-auto sm:overflow-visible no-scrollbar pb-3 sm:pb-0 px-1 snap-x snap-mandatory">
-                
-                <div class="bg-sand-50 p-3.5 sm:p-4 rounded-xl border border-sand-200 min-w-[240px] sm:min-w-0 snap-start shrink-0">
-                    <div class="w-8 h-8 bg-brand-100 text-brand-700 rounded-lg flex items-center justify-center text-sm mb-2">
-                        <i class="fa-solid fa-briefcase"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-xs sm:text-sm text-slateDark mb-1">Ideal für Berufstätige</h3>
-                    <p class="text-slate-600 text-[11px] leading-relaxed">Grundstück in Schuss trotz vollem Job.</p>
-                </div>
-
-                <div class="bg-sand-50 p-3.5 sm:p-4 rounded-xl border border-sand-200 min-w-[240px] sm:min-w-0 snap-start shrink-0">
-                    <div class="w-8 h-8 bg-brand-100 text-brand-700 rounded-lg flex items-center justify-center text-sm mb-2">
-                        <i class="fa-solid fa-building-user"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-xs sm:text-sm text-slateDark mb-1">Für Vermieter</h3>
-                    <p class="text-slate-600 text-[11px] leading-relaxed">Nicht vor Ort? Ich kümmere mich darum.</p>
-                </div>
-
-                <div class="bg-sand-50 p-3.5 sm:p-4 rounded-xl border border-sand-200 min-w-[240px] sm:min-w-0 snap-start shrink-0">
-                    <div class="w-8 h-8 bg-brand-100 text-brand-700 rounded-lg flex items-center justify-center text-sm mb-2">
-                        <i class="fa-solid fa-hands-holding-child"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-xs sm:text-sm text-slateDark mb-1">Hilfe im Alltag</h3>
-                    <p class="text-slate-600 text-[11px] leading-relaxed">Unterstützung für Senioren &amp; im Haushalt.</p>
-                </div>
-
-                <div class="bg-sand-50 p-3.5 sm:p-4 rounded-xl border border-sand-200 min-w-[240px] sm:min-w-0 snap-start shrink-0">
-                    <div class="w-8 h-8 bg-brand-100 text-brand-700 rounded-lg flex items-center justify-center text-sm mb-2">
-                        <i class="fa-solid fa-toolbox"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-xs sm:text-sm text-slateDark mb-1">Alles aus einer Hand</h3>
-                    <p class="text-slate-600 text-[11px] leading-relaxed">Vom Möbelaufbau bis zur Gartenpflege.</p>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Leistungsübersicht (Wieder mit mobilem Slider / horizontalem Scrollen) -->
-    <section id="leistungen" class="py-8 sm:py-14 bg-sand-100/60 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
-                <span class="text-brand-700 font-semibold text-xs uppercase tracking-wider">Leistungsübersicht</span>
-                <h2 class="font-heading text-lg sm:text-2xl font-bold text-slateDark mt-1">Was wir für Sie tun können</h2>
-                <div class="w-10 h-1 bg-brand-600 mx-auto mt-2 rounded-full"></div>
-                <p class="text-[11px] text-slate-400 mt-1 block sm:hidden"><i class="fa-solid fa-arrow-right-arrow-left mr-1"></i> Wischen Sie durch die Leistungen</p>
-            </div>
-
-            <div class="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-5 overflow-x-auto sm:overflow-visible no-scrollbar pb-3 sm:pb-0 px-1 snap-x snap-mandatory">
-                
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-sand-200 flex flex-col justify-between min-w-[270px] sm:min-w-0 snap-start shrink-0">
-                    <div>
-                        <div class="w-10 h-10 bg-brand-100 text-brand-700 rounded-xl flex items-center justify-center text-lg mb-3">
+                    <div class="flex items-center justify-between mb-3.5">
+                        <div class="w-11 h-11 bg-gradient-to-br from-brand-700 to-brand-900 text-white rounded-xl flex items-center justify-center text-lg shadow-sm group-hover:scale-105 transition-transform">
                             <i class="fa-solid fa-seedling"></i>
                         </div>
-                        <h3 class="font-heading font-bold text-base text-slateDark mb-1.5">Rasenpflege &amp; Beete</h3>
-                        <p class="text-slate-600 text-xs mb-3">Gepflegte Grünflächen ohne eigenen Aufwand.</p>
-                        <ul class="text-slate-700 text-xs space-y-1.5 mb-5">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Rasenmähen &amp; Kanten schneiden</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Beete pflegen &amp; Unkraut zupfen</li>
-                        </ul>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700 bg-brand-50 border border-brand-200 px-2.5 py-1 rounded-full">Grünflächen</span>
                     </div>
-                    <button onclick="selectServiceAndScroll('Rasenpflege')" class="w-full text-center bg-sand-100 hover:bg-brand-700 hover:text-white text-slateDark font-semibold py-2 rounded-xl transition-all text-xs cursor-pointer">Angebot anfragen</button>
-                </div>
-
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-sand-200 flex flex-col justify-between min-w-[270px] sm:min-w-0 snap-start shrink-0">
-                    <div>
-                        <div class="w-10 h-10 bg-brand-100 text-brand-700 rounded-xl flex items-center justify-center text-lg mb-3">
-                            <i class="fa-solid fa-tree"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-base text-slateDark mb-1.5">Hecken &amp; Sträucher</h3>
-                        <p class="text-slate-600 text-xs mb-3">Formschnitt, Rückschnitt und Längsschnitt.</p>
-                        <ul class="text-slate-700 text-xs space-y-1.5 mb-5">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Hecken-Formschnitt &amp; Rückschnitt</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Inkl. Grünschnitt-Entsorgung</li>
-                        </ul>
+                    <h3 class="font-heading font-bold text-base sm:text-lg text-slateDark mb-1.5">Rasen &amp; Außenflächen</h3>
+                    <p class="text-slate-600 text-xs leading-relaxed mb-3.5">Regelmäßige Pflege oder einmaliger Grundschnitt für gepflegte Außenanlagen.</p>
+                    <div class="flex flex-wrap gap-1.5 mb-5">
+                        <span class="text-[11px] bg-sand-100 text-slateDark font-medium px-2.5 py-1 rounded-lg border border-sand-200">Rasenmähen &amp; Kanten</span>
+                        <span class="text-[11px] bg-sand-100 text-slateDark font-medium px-2.5 py-1 rounded-lg border border-sand-200">Laub &amp; Hofpflege</span>
+                        <span class="text-[11px] bg-sand-100 text-slateDark font-medium px-2.5 py-1 rounded-lg border border-sand-200">Terrassenreinigung</span>
                     </div>
-                    <button onclick="selectServiceAndScroll('Heckenschnitt')" class="w-full text-center bg-sand-100 hover:bg-brand-700 hover:text-white text-slateDark font-semibold py-2 rounded-xl transition-all text-xs cursor-pointer">Angebot anfragen</button>
                 </div>
-
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-sand-200 flex flex-col justify-between min-w-[270px] sm:min-w-0 snap-start shrink-0">
-                    <div>
-                        <div class="w-10 h-10 bg-brand-100 text-brand-700 rounded-xl flex items-center justify-center text-lg mb-3">
-                            <i class="fa-solid fa-couch"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-base text-slateDark mb-1.5">Möbelaufbau &amp; Montage</h3>
-                        <p class="text-slate-600 text-xs mb-3">Hilfe bei neuen Möbeln oder kleineren Aufbauten.</p>
-                        <ul class="text-slate-700 text-xs space-y-1.5 mb-5">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Möbel aufbauen &amp; ausrichten</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Bilder aufhängen &amp; Regale anbringen</li>
-                        </ul>
-                    </div>
-                    <button onclick="selectServiceAndScroll('Möbelaufbau & Montage')" class="w-full text-center bg-sand-100 hover:bg-brand-700 hover:text-white text-slateDark font-semibold py-2 rounded-xl transition-all text-xs cursor-pointer">Angebot anfragen</button>
-                </div>
-
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-sand-200 flex flex-col justify-between min-w-[270px] sm:min-w-0 snap-start shrink-0">
-                    <div>
-                        <div class="w-10 h-10 bg-brand-100 text-brand-700 rounded-xl flex items-center justify-center text-lg mb-3">
-                            <i class="fa-solid fa-trash-can"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-base text-slateDark mb-1.5">Mülltonnen-Service</h3>
-                        <p class="text-slate-600 text-xs mb-3">Zuverlässig rausstellen und reinigen.</p>
-                        <ul class="text-slate-700 text-xs space-y-1.5 mb-5">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Tonnendienst zu Terminen</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Gründliche Reinigung</li>
-                        </ul>
-                    </div>
-                    <button onclick="selectServiceAndScroll('Mülltonnen-Service')" class="w-full text-center bg-sand-100 hover:bg-brand-700 hover:text-white text-slateDark font-semibold py-2 rounded-xl transition-all text-xs cursor-pointer">Angebot anfragen</button>
-                </div>
-
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-sand-200 flex flex-col justify-between min-w-[270px] sm:min-w-0 snap-start shrink-0">
-                    <div>
-                        <div class="w-10 h-10 bg-brand-100 text-brand-700 rounded-xl flex items-center justify-center text-lg mb-3">
-                            <i class="fa-solid fa-lightbulb"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-base text-slateDark mb-1.5">Kleine Handgriffe &amp; Extras</h3>
-                        <p class="text-slate-600 text-xs mb-3">Alles was im und ums Haus anfällt.</p>
-                        <ul class="text-slate-700 text-xs space-y-1.5 mb-5">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Lampen &amp; Leuchtmittel tauschen</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Keller aufräumen &amp; Entrümpelung</li>
-                        </ul>
-                    </div>
-                    <button onclick="selectServiceAndScroll('Lampen tauschen & Handgriffe')" class="w-full text-center bg-sand-100 hover:bg-brand-700 hover:text-white text-slateDark font-semibold py-2 rounded-xl transition-all text-xs cursor-pointer">Angebot anfragen</button>
-                </div>
-
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-sand-200 flex flex-col justify-between min-w-[270px] sm:min-w-0 snap-start shrink-0">
-                    <div>
-                        <div class="w-10 h-10 bg-brand-100 text-brand-700 rounded-xl flex items-center justify-center text-lg mb-3">
-                            <i class="fa-solid fa-house-chimney-window"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-base text-slateDark mb-1.5">Dachrinne &amp; Außenbereich</h3>
-                        <p class="text-slate-600 text-xs mb-3">Sauberkeit rund um das Gebäude.</p>
-                        <ul class="text-slate-700 text-xs space-y-1.5 mb-5">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Dachrinnenreinigung</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-600"></i> Terrassen- &amp; Hofpflege</li>
-                        </ul>
-                    </div>
-                    <button onclick="selectServiceAndScroll('Dachrinnenreinigung')" class="w-full text-center bg-sand-100 hover:bg-brand-700 hover:text-white text-slateDark font-semibold py-2 rounded-xl transition-all text-xs cursor-pointer">Angebot anfragen</button>
-                </div>
-
+                <button onclick="selectServiceAndScroll('Rasen & Außenflächen')" class="w-full bg-brand-dark hover:bg-brand-700 text-white font-semibold py-2.5 px-3 rounded-xl transition-all text-xs flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Anfragen</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
             </div>
+
+            <!-- 2. Hecken & Gehölze -->
+            <div class="service-card-gradient rounded-2xl p-5 shadow-md hover:shadow-xl border border-sand-200 border-t-4 border-t-brand-600 flex flex-col justify-between min-w-[265px] sm:min-w-0 snap-start shrink-0 transition-all duration-300 group">
+                <div>
+                    <div class="flex items-center justify-between mb-3.5">
+                        <div class="w-11 h-11 bg-gradient-to-br from-brand-700 to-brand-900 text-white rounded-xl flex items-center justify-center text-lg shadow-sm group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-scissors"></i>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700 bg-brand-50 border border-brand-200 px-2.5 py-1 rounded-full">Schnittarbeiten</span>
+                    </div>
+                    <h3 class="font-heading font-bold text-base sm:text-lg text-slateDark mb-1.5">Hecken &amp; Sträucher</h3>
+                    <p class="text-slate-600 text-xs leading-relaxed mb-3.5">Sauberer Form- und Rückschnitt – auf Wunsch inklusive Abtransport.</p>
+                    <div class="flex flex-wrap gap-1.5 mb-5">
+                        <span class="text-[11px] bg-sand-100 text-slateDark font-medium px-2.5 py-1 rounded-lg border border-sand-200">Formschnitt</span>
+                        <span class="text-[11px] bg-sand-100 text-slateDark font-medium px-2.5 py-1 rounded-lg border border-sand-200">Rückschnitt</span>
+                        <span class="text-[11px] bg-sand-100 text-slateDark font-medium px-2.5 py-1 rounded-lg border border-sand-200">Grünschnitt-Entsorgung</span>
+                    </div>
+                </div>
+                <button onclick="selectServiceAndScroll('Hecken & Sträucher')" class="w-full bg-brand-dark hover:bg-brand-700 text-white font-semibold py-2.5 px-3 rounded-xl transition-all text-xs flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Anfragen</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+            </div>
+
+            <!-- 3. Montage & Handwerk -->
+            <div class="service-card-gradient rounded-2xl p-5 shadow-md hover:shadow-xl border border-sand-200 border-t-4 border-t-brand-600 flex flex-col justify-between min-w-[265px] sm:min-w-0 snap-start shrink-0 transition-all duration-300 group">
+                <div>
+                    <div class="flex items-center justify-between mb-3.5">
+                        <div class="w-11 h-11 bg-gradient-to-br from-brand-700 to-brand-900 text-white rounded-xl flex items-center justify-center text-lg shadow-sm group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700 bg-brand-50 border border-brand-200 px-2.5 py-1 rounded-full">Haus &amp; Innen</span>
+                    </div>
+                    <h3 class="font-heading font-bold text-base sm:text-lg text-slateDark mb-1.5">Montage &amp; Handgriffe</h3>
+                    <p class="text-slate-600 text-xs leading-relaxed mb-3.5">Praktische Unterstützung bei Aufbauten, Befestigungen und Kleinigkeiten.</p>
+                    <div class="flex flex-wrap gap-1.5 mb-5">
+                        <span class="text-[11px] bg-sand-100 text-slateDark font-medium px-2.5 py-1 rounded-lg border border-sand-200">Möbelaufbau</span>
+                        <span class="text-[11px] bg-sand-100 text-slateDark font-medium px-2.5 py-1 rounded-lg border border-sand-200">Regale &amp; Lampen</span>
+                        <span class="text-[11px] bg-sand-100 text-slateDark font-medium px-2.5 py-1 rounded-lg border border-sand-200">Keller &amp; Ordnung</span>
+                    </div>
+                </div>
+                <button onclick="selectServiceAndScroll('Montage & Handgriffe')" class="w-full bg-brand-dark hover:bg-brand-700 text-white font-semibold py-2.5 px-3 rounded-xl transition-all text-xs flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Anfragen</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+            </div>
+
+            <!-- 4. Objektbetreuung & Reinigung -->
+            <div class="service-card-gradient rounded-2xl p-5 shadow-md hover:shadow-xl border border-sand-200 border-t-4 border-t-brand-600 flex flex-col justify-between min-w-[265px] sm:min-w-0 snap-start shrink-0 transition-all duration-300 group">
+                <div>
+                    <div class="flex items-center justify-between mb-3.5">
+                        <div class="w-11 h-11 bg-gradient-to-br from-brand-700 to-brand-900 text-white rounded-xl flex items-center justify-center text-lg shadow-sm group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-house-circle-check"></i>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700 bg-brand-50 border border-brand-200 px-2.5 py-1 rounded-full">Objektservice</span>
+                    </div>
+                    <h3 class="font-heading font-bold text-base sm:text-lg text-slateDark mb-1.5">Objekt- &amp; Tonnenservice</h3>
+                    <p class="text-slate-600 text-xs leading-relaxed mb-3.5">Zuverlässige Betreuung rund ums Gebäude – auch bei Abwesenheit.</p>
+                    <div class="flex flex-wrap gap-1.5 mb-5">
+                        <span class="text-[11px] bg-sand-100 text-slateDark font-medium px-2.5 py-1 rounded-lg border border-sand-200">Dachrinnenreinigung</span>
+                        <span class="text-[11px] bg-sand-100 text-slateDark font-medium px-2.5 py-1 rounded-lg border border-sand-200">Mülltonnen-Service</span>
+                        <span class="text-[11px] bg-sand-100 text-slateDark font-medium px-2.5 py-1 rounded-lg border border-sand-200">Urlaubsvertretung</span>
+                    </div>
+                </div>
+                <button onclick="selectServiceAndScroll('Objekt- & Tonnenservice')" class="w-full bg-brand-dark hover:bg-brand-700 text-white font-semibold py-2.5 px-3 rounded-xl transition-all text-xs flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Anfragen</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+            </div>
+
         </div>
-    </section>
 
-    <!-- Preis-Orientierung / Kalkulator -->
-    <section id="kalkulator" class="py-8 sm:py-14 bg-brand-dark text-white relative">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-6">
-                <span class="bg-brand-500/20 text-brand-300 border border-brand-500/30 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">Faire Richtwerte &amp; Individuelle Absprache</span>
-                <h2 class="font-heading text-lg sm:text-2xl font-bold mt-2">Preis-Orientierung &amp; Schnellcheck</h2>
-                <p class="text-slate-300 text-xs mt-1">Wählen Sie einen oder mehrere Services aus. Wir finden vor Ort immer einen fairen, gemeinsamen Preis!</p>
-            </div>
-
-            <div class="bg-white text-slateDark rounded-3xl p-4 sm:p-7 shadow-2xl">
-                
-                <div class="mb-5">
-                    <label class="block font-heading font-bold text-xs sm:text-sm text-slateDark mb-2.5 border-b border-sand-200 pb-2">
-                        Wählen Sie Ihre gewünschten Services (Mehrfachauswahl möglich):
-                    </label>
-
-                    <div class="space-y-2.5">
-                        <label class="flex items-center justify-between p-3 bg-sand-50 hover:bg-sand-100 rounded-xl border border-sand-200 cursor-pointer transition-all">
-                            <div class="flex items-center">
-                                <input type="checkbox" name="calc-service" value="Rasenpflege" data-price="40" class="w-4 h-4 accent-brand-600 rounded" checked onchange="updateTotalPrice()">
-                                <span class="ml-3 font-semibold text-xs sm:text-sm">Rasenmähen &amp; Kanten (bis ca. 300 m²)</span>
-                            </div>
-                            <span class="font-heading font-bold text-brand-800 text-xs sm:text-sm">40 €</span>
-                        </label>
-
-                        <label class="flex items-center justify-between p-3 bg-sand-50 hover:bg-sand-100 rounded-xl border border-sand-200 cursor-pointer transition-all">
-                            <div class="flex items-center">
-                                <input type="checkbox" name="calc-service" value="Beete pflegen" data-price="35" class="w-4 h-4 accent-brand-600 rounded" onchange="updateTotalPrice()">
-                                <span class="ml-3 font-semibold text-xs sm:text-sm">Beete pflegen &amp; Unkraut zupfen</span>
-                            </div>
-                            <span class="font-heading font-bold text-brand-800 text-xs sm:text-sm">35 €</span>
-                        </label>
-
-                        <label class="flex items-center justify-between p-3 bg-sand-50 hover:bg-sand-100 rounded-xl border border-sand-200 cursor-pointer transition-all">
-                            <div class="flex items-center">
-                                <input type="checkbox" name="calc-service" value="Heckenschnitt" data-price="45" class="w-4 h-4 accent-brand-600 rounded" onchange="updateTotalPrice()">
-                                <span class="ml-3 font-semibold text-xs sm:text-sm">Hecken- / Strauchschnitt (auch längere Hecken)</span>
-                            </div>
-                            <span class="font-heading font-bold text-brand-800 text-xs sm:text-sm">45 €</span>
-                        </label>
-
-                        <label class="flex items-center justify-between p-3 bg-sand-50 hover:bg-sand-100 rounded-xl border border-sand-200 cursor-pointer transition-all">
-                            <div class="flex items-center">
-                                <input type="checkbox" name="calc-service" value="Möbelaufbau & Montage" data-price="35" class="w-4 h-4 accent-brand-600 rounded" onchange="updateTotalPrice()">
-                                <span class="ml-3 font-semibold text-xs sm:text-sm">Möbel aufbauen / Bilder &amp; Regale anbringen</span>
-                            </div>
-                            <span class="font-heading font-bold text-brand-800 text-xs sm:text-sm">35 €</span>
-                        </label>
-
-                        <label class="flex items-center justify-between p-3 bg-sand-50 hover:bg-sand-100 rounded-xl border border-sand-200 cursor-pointer transition-all">
-                            <div class="flex items-center">
-                                <input type="checkbox" name="calc-service" value="Mülltonnen-Service" data-price="15" class="w-4 h-4 accent-brand-600 rounded" onchange="updateTotalPrice()">
-                                <span class="ml-3 font-semibold text-xs sm:text-sm">Mülltonnen-Service (Rau &amp; Reinigung)</span>
-                            </div>
-                            <span class="font-heading font-bold text-brand-800 text-xs sm:text-sm">15 €</span>
-                        </label>
-
-                        <label class="flex items-center justify-between p-3 bg-sand-50 hover:bg-sand-100 rounded-xl border border-sand-200 cursor-pointer transition-all">
-                            <div class="flex items-center">
-                                <input type="checkbox" name="calc-service" value="Lampen tauschen & Handgriffe" data-price="20" class="w-4 h-4 accent-brand-600 rounded" onchange="updateTotalPrice()">
-                                <span class="ml-3 font-semibold text-xs sm:text-sm">Lampen tauschen / Kleine Handgriffe</span>
-                            </div>
-                            <span class="font-heading font-bold text-brand-800 text-xs sm:text-sm">20 €</span>
-                        </label>
-
-                        <label class="flex items-center justify-between p-3 bg-sand-50 hover:bg-sand-100 rounded-xl border border-sand-200 cursor-pointer transition-all">
-                            <div class="flex items-center">
-                                <input type="checkbox" name="calc-service" value="Dachrinnenreinigung" data-price="50" class="w-4 h-4 accent-brand-600 rounded" onchange="updateTotalPrice()">
-                                <span class="ml-3 font-semibold text-xs sm:text-sm">Dachrinnenreinigung (kleines Haus)</span>
-                            </div>
-                            <span class="font-heading font-bold text-brand-800 text-xs sm:text-sm">50 €</span>
-                        </label>
-                    </div>
+        <!-- Banner: Wir machen alles was man braucht -->
+        <div class="mt-6 sm:mt-8 bg-brand-dark text-white rounded-2xl p-4 sm:p-6 shadow-lg border border-brand-800 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-3.5 text-left">
+                <div class="w-11 h-11 rounded-xl bg-brand-500/20 border border-brand-400/30 text-brand-400 flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid fa-handshake"></i>
                 </div>
-
-                <div class="bg-sand-50 p-3.5 rounded-xl border border-sand-200 mb-4">
-                    <label class="block font-heading font-bold text-xs text-slateDark mb-1">Ihr Standort in Löhne &amp; Umgebung:</label>
-                    <div class="relative">
-                        <input type="text" id="calc-address" autocomplete="off" placeholder="Tippen Sie Ihre Straße oder PLZ..." class="w-full p-2.5 pr-9 border border-sand-300 rounded-xl font-medium text-xs outline-none bg-white">
-                        <i class="fa-solid fa-location-dot absolute right-3 top-3 text-brand-600"></i>
-                        <ul id="address-suggestions" class="absolute z-50 w-full bg-white border border-sand-200 rounded-xl shadow-xl mt-1 hidden max-h-48 overflow-y-auto custom-scrollbar text-xs"></ul>
-                    </div>
-                    <div id="dist-status" class="mt-1.5 text-[11px] text-slate-500">📍 Bitte Standort eingeben (Anfahrt in Löhne inklusive).</div>
-                </div>
-
-                <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 text-center my-4">
-                    <span class="text-[10px] uppercase tracking-wider font-bold text-brand-800">Unverbindlicher Gesamtwert (Individuell anpassbar)</span>
-                    <div id="price-result" class="text-2xl sm:text-3xl font-heading font-extrabold text-brand-800 my-1">ab ca. 40,00 €</div>
-                    <p class="text-[11px] text-slate-600 max-w-md mx-auto">
-                        Faire Orientierung – wir finden vor Ort immer eine gemeinsame, passende Einigung!
+                <div>
+                    <h3 class="font-heading font-bold text-sm sm:text-base text-white">Ihre Aufgabe ist nicht dabei? Kein Problem!</h3>
+                    <p class="text-slate-300 text-xs mt-0.5 leading-relaxed">
+                        Wir übernehmen flexibel alles, was rund um Haus, Hof und Grundstück gebraucht wird – einfach kurz anfragen.
                     </p>
                 </div>
+            </div>
+            <button onclick="selectServiceAndScroll('Individuelle Anfrage / Sonstiges')" class="w-full md:w-auto shrink-0 bg-brand-600 hover:bg-brand-500 text-white font-semibold px-5 py-2.5 rounded-xl text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md">
+                <span>Wunschaufgabe anfragen</span>
+                <i class="fa-solid fa-paper-plane text-[10px]"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Preis-Orientierung / Kalkulator (Abgestimmt auf die 4 kompakten Bereiche + individuelle Aufgaben, ohne Einzelpreise) -->
+<section id="kalkulator" class="py-10 sm:py-16 bg-brand-dark text-white relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-6">
+            <span class="bg-brand-500/20 text-brand-300 border border-brand-500/30 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">Unverbindliche Einschätzung</span>
+            <h2 class="font-heading text-xl sm:text-3xl font-bold mt-2">Preis-Orientierung &amp; Schnellcheck</h2>
+            <p class="text-slate-300 text-xs sm:text-sm mt-1">Wählen Sie einfach die gewünschten Bereiche aus – Sie erhalten direkt eine realistische Preis-Orientierung.</p>
+        </div>
+
+        <div class="bg-white text-slateDark rounded-3xl p-4 sm:p-7 shadow-2xl">
+
+            <div class="mb-5">
+                <label class="block font-heading font-bold text-xs sm:text-sm text-slateDark mb-3 border-b border-sand-200 pb-2">
+                    Was darf ich für Sie übernehmen? (Mehrfachauswahl möglich)
+                </label>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <button onclick="sendCalcToWhatsApp()" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-3 rounded-xl shadow-md flex items-center justify-center gap-2 text-xs transition-all cursor-pointer">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>Unverbindlich per WhatsApp anfragen</span>
+                    <label class="flex items-center p-3.5 bg-sand-50 hover:bg-brand-50/60 rounded-xl border border-sand-200 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50/70 cursor-pointer transition-all">
+                        <input type="checkbox" name="calc-service" value="Rasen & Außenflächen" data-price="40" class="w-4 h-4 accent-brand-600 rounded shrink-0" checked onchange="updateTotalPrice()">
+                        <div class="ml-3">
+                            <span class="font-bold text-xs sm:text-sm block text-slateDark">Rasen &amp; Außenflächen</span>
+                            <span class="text-[11px] text-slate-500">Mähen, Kanten, Laub &amp; Hofpflege</span>
+                        </div>
+                    </label>
+
+                    <label class="flex items-center p-3.5 bg-sand-50 hover:bg-brand-50/60 rounded-xl border border-sand-200 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50/70 cursor-pointer transition-all">
+                        <input type="checkbox" name="calc-service" value="Hecken & Sträucher" data-price="50" class="w-4 h-4 accent-brand-600 rounded shrink-0" onchange="updateTotalPrice()">
+                        <div class="ml-3">
+                            <span class="font-bold text-xs sm:text-sm block text-slateDark">Hecken &amp; Sträucher</span>
+                            <span class="text-[11px] text-slate-500">Form- &amp; Rückschnitt inkl. Entsorgung</span>
+                        </div>
+                    </label>
+
+                    <label class="flex items-center p-3.5 bg-sand-50 hover:bg-brand-50/60 rounded-xl border border-sand-200 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50/70 cursor-pointer transition-all">
+                        <input type="checkbox" name="calc-service" value="Montage & Handgriffe" data-price="35" class="w-4 h-4 accent-brand-600 rounded shrink-0" onchange="updateTotalPrice()">
+                        <div class="ml-3">
+                            <span class="font-bold text-xs sm:text-sm block text-slateDark">Montage &amp; Handgriffe</span>
+                            <span class="text-[11px] text-slate-500">Möbelaufbau, Regale, Lampen &amp; Keller</span>
+                        </div>
+                    </label>
+
+                    <label class="flex items-center p-3.5 bg-sand-50 hover:bg-brand-50/60 rounded-xl border border-sand-200 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50/70 cursor-pointer transition-all">
+                        <input type="checkbox" name="calc-service" value="Objekt- & Tonnenservice" data-price="30" class="w-4 h-4 accent-brand-600 rounded shrink-0" onchange="updateTotalPrice()">
+                        <div class="ml-3">
+                            <span class="font-bold text-xs sm:text-sm block text-slateDark">Objekt- &amp; Tonnenservice</span>
+                            <span class="text-[11px] text-slate-500">Dachrinne, Mülltonnen &amp; Betreuung</span>
+                        </div>
+                    </label>
+
+                    <label class="flex items-center p-3.5 bg-sand-50 hover:bg-brand-50/60 rounded-xl border border-sand-200 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50/70 cursor-pointer transition-all sm:col-span-2">
+                        <input type="checkbox" name="calc-service" value="Individuelle Aufgabe / Sonstiges" data-price="30" class="w-4 h-4 accent-brand-600 rounded shrink-0" onchange="updateTotalPrice()">
+                        <div class="ml-3">
+                            <span class="font-bold text-xs sm:text-sm block text-slateDark">Sonstige Aufgabe rund um Haus &amp; Grundstück</span>
+                            <span class="text-[11px] text-slate-500">Individuelle Unterstützung nach Absprache</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Standort & Distanzberechnung -->
+            <div class="bg-sand-50 p-3.5 sm:p-4 rounded-xl border border-sand-200 mb-4">
+                <label for="calc-address" class="block font-heading font-bold text-xs text-slateDark mb-1.5">
+                    Ihr Objektstandort (für Anfahrts-Check ab Löhne):
+                </label>
+                <div class="flex gap-2 relative">
+                    <div class="relative flex-1">
+                        <input type="text" id="calc-address" autocomplete="off" placeholder="z. B. Kirchlengern, Bünde, Bad Oeynhausen oder Straße..." class="w-full p-2.5 pr-9 border border-sand-300 rounded-xl font-medium text-xs outline-none focus:ring-2 focus:ring-brand-500 bg-white">
+                        <i class="fa-solid fa-location-dot absolute right-3 top-3 text-brand-600"></i>
+                        <ul id="address-suggestions" class="absolute z-50 left-0 right-0 bg-white border border-sand-200 rounded-xl shadow-xl mt-1 hidden max-h-52 overflow-y-auto custom-scrollbar text-xs"></ul>
+                    </div>
+                    <button type="button" onclick="triggerManualGeocode()" class="bg-brand-700 hover:bg-brand-800 text-white font-semibold px-3.5 py-2.5 rounded-xl text-xs shrink-0 transition-all cursor-pointer">
+                        Prüfen
                     </button>
-                    <button onclick="transferCalcToForm()" class="bg-brand-800 hover:bg-brand-900 text-white font-semibold py-3 px-3 rounded-xl text-center flex items-center justify-center gap-2 text-xs transition-all cursor-pointer">
-                        <i class="fa-solid fa-envelope"></i>
-                        <span>Ins Formular übernehmen</span>
-                    </button>
                 </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Über mich -->
-    <section id="ueber-mich" class="py-8 sm:py-14 bg-sand-100/70 border-t border-sand-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                <div class="relative flex justify-center">
-                    <div class="w-full max-w-md rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-white">
-                        <img src="leon.jpg" alt="Mike Leon Giesbrecht" class="w-full h-auto object-cover max-h-[400px]">
-                    </div>
-                </div>
-
-                <div>
-                    <div class="flex items-center gap-2 mb-1.5">
-                        <span class="text-brand-700 font-semibold text-xs uppercase tracking-wider">Ihr Alltagshelfer vor Ort</span>
-                    </div>
-                    
-                    <h2 class="font-heading text-lg sm:text-2xl font-bold text-slateDark mt-1 mb-3">Hallo, ich bin Mike Leon Giesbrecht</h2>
-                    
-                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-2.5">
-                        Als Gründer von <strong>GGG – Garten &amp; Grundstücksservice Giesbrecht</strong> entlaste ich vielbeschäftigte Hausbesitzer, Vermieter und Senioren bei allen Aufgaben rund um Haus und Grundstück.
-                    </p>
-
-                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-5">
-                        Sie haben keine Zeit, sind beruflich eingespannt oder nicht vor Ort? Kein Problem. Ob Möbel aufbauen, Beete pflegen, Rasenmähen oder kleine Handgriffe – ich packe verlässlich und sauber an.
-                    </p>
-
-                    <div class="grid grid-cols-2 gap-3 pt-3 border-t border-sand-300">
-                        <div>
-                            <span class="font-heading font-bold text-base sm:text-lg text-brand-800 block">Faire Preise</span>
-                            <span class="text-[10px] text-slate-500">Individuelle Einigung</span>
-                        </div>
-                        <div>
-                            <span class="font-heading font-bold text-base sm:text-lg text-brand-800 block">Löhne &amp; Umgebung</span>
-                            <span class="text-[10px] text-slate-500">Schnell vor Ort</span>
-                        </div>
-                    </div>
+                <div id="dist-status" class="mt-2 text-[11px] text-slate-600">
+                    📍 Bis 10 km ab Löhne ist die Anfahrt komplett inklusive.
                 </div>
             </div>
+
+            <!-- Geschätzter Gesamtpreis -->
+            <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 sm:p-5 text-center my-4">
+                <span class="text-[10px] uppercase tracking-wider font-bold text-brand-800">Geschätzte Preis-Orientierung</span>
+                <div id="price-result" class="text-2xl sm:text-3xl font-heading font-extrabold text-brand-800 my-1">ca. 35 € – 50 €</div>
+                <p id="price-note" class="text-[11px] text-slate-600 max-w-md mx-auto">
+                    Unverbindlicher Richtwert je nach Umfang – wir vereinbaren vorab immer einen fairen Festpreis!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="sendCalcToWhatsApp()" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-3 rounded-xl shadow-md flex items-center justify-center gap-2 text-xs transition-all cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Unverbindlich per WhatsApp anfragen</span>
+                </button>
+                <button type="button" onclick="transferCalcToForm()" class="bg-brand-800 hover:bg-brand-900 text-white font-semibold py-3 px-3 rounded-xl text-center flex items-center justify-center gap-2 text-xs transition-all cursor-pointer">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Ins Kontaktformular übernehmen</span>
+                </button>
+            </div>
+
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Kontaktformular -->
-    <section id="kontakt" class="py-8 sm:py-14 bg-white border-t border-sand-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div class="lg:col-span-1">
-                    <span class="text-brand-700 font-semibold text-xs uppercase tracking-wider">Direktkontakt</span>
-                    <h2 class="font-heading text-lg sm:text-xl font-bold text-slateDark mt-1 mb-3">Unverbindlich anfragen</h2>
-                    <p class="text-slate-600 text-xs mb-5">
-                        Rufen Sie an, schreiben Sie per WhatsApp oder nutzen Sie das Formular.
-                    </p>
-
-                    <div class="space-y-3 text-xs">
-                        <div class="flex items-start gap-2.5">
-                            <div class="w-8 h-8 bg-sand-50 rounded-lg flex items-center justify-center text-brand-700 shadow-sm border border-sand-200 shrink-0">
-                                <i class="fa-solid fa-phone text-xs"></i>
-                            </div>
-                            <div>
-                                <span class="block text-[10px] text-slate-400">Telefon / Mobil</span>
-                                <a href="tel:+4915750155796" class="font-bold text-slateDark hover:text-brand-700">+49 (0) 1575 0155796</a>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-2.5">
-                            <div class="w-8 h-8 bg-sand-50 rounded-lg flex items-center justify-center text-brand-700 shadow-sm border border-sand-200 shrink-0">
-                                <i class="fa-brands fa-whatsapp text-sm text-green-600"></i>
-                            </div>
-                            <div>
-                                <span class="block text-[10px] text-slate-400">WhatsApp Blitz-Kontakt</span>
-                                <a href="https://wa.me/4915750155796" target="_blank" class="font-bold text-green-700 hover:underline">Nachricht senden</a>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-2.5">
-                            <div class="w-8 h-8 bg-sand-50 rounded-lg flex items-center justify-center text-brand-700 shadow-sm border border-sand-200 shrink-0">
-                                <i class="fa-solid fa-envelope text-xs"></i>
-                            </div>
-                            <div>
-                                <span class="block text-[10px] text-slate-400">E-Mail</span>
-                                <a href="mailto:info@ggg-loehne.de" class="font-bold text-slateDark hover:text-brand-700">info@ggg-loehne.de</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-2 bg-sand-50 rounded-2xl p-4 sm:p-7 shadow-lg border border-sand-200 relative overflow-hidden">
-                    
-                    <form id="contact-form" class="space-y-3.5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Ihr Name *</label>
-                                <input type="text" id="form-name" name="Name" required placeholder="Vor- und Nachname" class="w-full p-2.5 border border-sand-300 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none text-xs bg-white">
-                            </div>
-                            <div>
-                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Telefonnummer *</label>
-                                <input type="tel" id="form-phone" name="Telefon" required placeholder="Für Rückfragen" class="w-full p-2.5 border border-sand-300 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none text-xs bg-white">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Objekt- / Standort-Adresse *</label>
-                                <div class="relative">
-                                    <input type="text" id="form-location" name="Adresse" autocomplete="off" required placeholder="z. B. Löhne Gohfeld" class="w-full p-2.5 pr-8 border border-sand-300 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none text-xs bg-white">
-                                    <i class="fa-solid fa-location-dot absolute right-3 top-3 text-brand-600 text-xs"></i>
-                                    <ul id="form-address-suggestions" class="absolute z-50 w-full bg-white border border-sand-200 rounded-xl shadow-xl mt-1 hidden max-h-48 overflow-y-auto custom-scrollbar text-xs"></ul>
-                                </div>
-                            </div>
-                            
-                            <div>
-                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Gewünschter Service *</label>
-                                <select id="form-service" name="Gewünschter_Service" class="w-full p-2.5 border border-sand-300 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none text-xs bg-white">
-                                    <option value="Rasenpflege">Rasenmähen & Kanten</option>
-                                    <option value="Beete pflegen">Beete pflegen & Unkraut zupfen</option>
-                                    <option value="Heckenschnitt">Hecken- / Strauchschnitt</option>
-                                    <option value="Möbelaufbau & Montage">Möbelaufbau & Montage</option>
-                                    <option value="Mülltonnen-Service">Mülltonnen-Service</option>
-                                    <option value="Lampen tauschen & Handgriffe">Lampen tauschen & Handgriffe</option>
-                                    <option value="Dachrinnenreinigung">Dachrinnenreinigung</option>
-                                    <option value="Individuelle Extra-Anfrage">Individuelle Extra-Anfrage</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Ihre Nachricht / Details zur Aufgabe</label>
-                            <textarea id="form-message" name="Nachricht" rows="2.5" placeholder="Beschreiben Sie kurz, was erledigt werden soll..." class="w-full p-2.5 border border-sand-300 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none text-xs bg-white"></textarea>
-                        </div>
-
-                        <button type="submit" id="submit-btn" class="w-full bg-brand-700 hover:bg-brand-800 text-white font-semibold py-3 rounded-xl shadow-md transition-all text-xs flex items-center justify-center gap-2 cursor-pointer">
-                            <span>Anfrage per E-Mail absenden</span>
-                            <i class="fa-solid fa-paper-plane text-[10px]"></i>
-                        </button>
-                    </form>
-
-                    <div id="success-box" class="hidden text-center py-3 px-2 space-y-3">
-                        <div class="w-14 h-14 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center text-2xl mx-auto shadow-inner border-2 border-white">
-                            <i class="fa-solid fa-circle-check"></i>
-                        </div>
-                        
-                        <div>
-                            <span class="text-brand-700 font-semibold text-[10px] uppercase tracking-wider">Erfolgreich übermittelt</span>
-                            <h3 class="font-heading font-extrabold text-lg sm:text-xl text-slateDark mt-0.5">Vielen Dank für Ihre Anfrage!</h3>
-                            <p class="text-xs text-slate-600 max-w-md mx-auto">
-                                Ihre Nachricht wurde übermittelt. Wir melden uns zeitnah bei Ihnen.
-                            </p>
-                        </div>
-
-                        <button onclick="resetContactForm()" class="bg-brand-700 hover:bg-brand-800 text-white font-semibold py-2.5 px-5 rounded-xl text-xs inline-flex items-center gap-2 cursor-pointer">
-                            <i class="fa-solid fa-rotate-left"></i> Weitere Anfrage stellen
-                        </button>
-                    </div>
-
+<!-- Über mich -->
+<section id="ueber-mich" class="py-10 sm:py-16 bg-sand-100/70 border-t border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div class="relative flex justify-center">
+                <div class="w-full max-w-md rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-white">
+                    <img src="leon.jpg" alt="Mike Leon Giesbrecht" class="w-full h-auto object-cover max-h-[400px]">
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="bg-brand-dark text-slate-400 py-6 border-t border-brand-900 text-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-3 text-center md:text-left">
-                <div class="flex items-center gap-2.5 justify-center">
-                    <img src="logo.png" alt="GGG Logo" class="w-8 h-8 object-contain rounded-lg bg-white p-0.5">
+            <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                    <span class="text-brand-700 font-semibold text-xs uppercase tracking-wider">Ihr Ansprechpartner vor Ort</span>
+                </div>
+
+                <h2 class="font-heading text-xl sm:text-2xl font-bold text-slateDark mt-1 mb-3">Hallo, ich bin Mike Leon Giesbrecht</h2>
+
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-2.5">
+                    Als Gründer von <strong>GGG – Garten- &amp; Grundstücksservice Giesbrecht</strong> entlaste ich vielbeschäftigte Hausbesitzer, Vermieter und Senioren bei allen Aufgaben rund um Haus und Grundstück.
+                </p>
+
+                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-5">
+                    Sie haben keine Zeit, sind beruflich eingespannt oder nicht vor Ort? Kein Problem. Ob Rasen- und Heckenpflege, Außenreinigung, Möbelaufbau oder praktische Handgriffe – ich packe verlässlich, pünktlich und sauber an.
+                </p>
+
+                <div class="grid grid-cols-2 gap-3 pt-3 border-t border-sand-300">
                     <div>
-                        <span class="font-heading font-bold text-white block text-xs">GGG – Garten &amp; Grundstücksservice Giesbrecht</span>
-                        <span class="text-[10px] text-slate-400">Inhaber: Mike Leon Giesbrecht | Löhne</span>
+                        <span class="font-heading font-bold text-base sm:text-lg text-brand-800 block">Faire Preise</span>
+                        <span class="text-[10px] text-slate-500">Transparente Einigung</span>
+                    </div>
+                    <div>
+                        <span class="font-heading font-bold text-base sm:text-lg text-brand-800 block">Löhne &amp; Umgebung</span>
+                        <span class="text-[10px] text-slate-500">Schnell vor Ort</span>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-                <div class="flex flex-wrap gap-3 text-xs justify-center">
-                    <button onclick="openLegalModal('impressum')" class="hover:text-white transition-colors cursor-pointer">Impressum</button>
-                    <button onclick="openLegalModal('datenschutz')" class="hover:text-white transition-colors cursor-pointer">Datenschutz</button>
-                    <span class="text-slate-500">§ 19 UStG Kleinunternehmer.</span>
+<!-- Kontaktformular -->
+<section id="kontakt" class="py-10 sm:py-16 bg-white border-t border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-1">
+                <span class="text-brand-700 font-semibold text-xs uppercase tracking-wider">Direktkontakt</span>
+                <h2 class="font-heading text-lg sm:text-xl font-bold text-slateDark mt-1 mb-3">Unverbindlich anfragen</h2>
+                <p class="text-slate-600 text-xs mb-5">
+                    Rufen Sie an, schreiben Sie per WhatsApp oder nutzen Sie das Formular.
+                </p>
+
+                <div class="space-y-3 text-xs">
+                    <div class="flex items-start gap-2.5">
+                        <div class="w-8 h-8 bg-sand-50 rounded-lg flex items-center justify-center text-brand-700 shadow-sm border border-sand-200 shrink-0">
+                            <i class="fa-solid fa-phone text-xs"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] text-slate-400">Telefon / Mobil</span>
+                            <a href="tel:+4915750155796" class="font-bold text-slateDark hover:text-brand-700">+49 (0) 1575 0155796</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-2.5">
+                        <div class="w-8 h-8 bg-sand-50 rounded-lg flex items-center justify-center text-brand-700 shadow-sm border border-sand-200 shrink-0">
+                            <i class="fa-brands fa-whatsapp text-sm text-green-600"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] text-slate-400">WhatsApp Blitz-Kontakt</span>
+                            <a href="https://wa.me/4915750155796" target="_blank" class="font-bold text-green-700 hover:underline">Nachricht senden</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-2.5">
+                        <div class="w-8 h-8 bg-sand-50 rounded-lg flex items-center justify-center text-brand-700 shadow-sm border border-sand-200 shrink-0">
+                            <i class="fa-solid fa-envelope text-xs"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] text-slate-400">E-Mail</span>
+                            <a href="mailto:info@ggg-loehne.de" class="font-bold text-slateDark hover:text-brand-700">info@ggg-loehne.de</a>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="mt-4 pt-3 border-t border-white/5 text-center text-[10px] text-slate-500">
-                © <span id="year">2026</span> GGG Giesbrecht. Alle Rechte vorbehalten.
+            <div class="lg:col-span-2 bg-sand-50 rounded-2xl p-4 sm:p-7 shadow-lg border border-sand-200 relative overflow-hidden">
+
+                <form id="contact-form" class="space-y-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Ihr Name *</label>
+                            <input type="text" id="form-name" name="Name" required placeholder="Vor- und Nachname" class="w-full p-2.5 border border-sand-300 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none text-xs bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Telefonnummer *</label>
+                            <input type="tel" id="form-phone" name="Telefon" required placeholder="Für Rückfragen" class="w-full p-2.5 border border-sand-300 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none text-xs bg-white">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Objekt- / Standort-Adresse *</label>
+                            <div class="relative">
+                                <input type="text" id="form-location" name="Adresse" autocomplete="off" required placeholder="z. B. Löhne Gohfeld" class="w-full p-2.5 pr-8 border border-sand-300 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none text-xs bg-white">
+                                <i class="fa-solid fa-location-dot absolute right-3 top-3 text-brand-600 text-xs"></i>
+                                <ul id="form-address-suggestions" class="absolute z-50 w-full bg-white border border-sand-200 rounded-xl shadow-xl mt-1 hidden max-h-48 overflow-y-auto custom-scrollbar text-xs"></ul>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Gewünschter Bereich *</label>
+                            <select id="form-service" name="Gewünschter_Service" class="w-full p-2.5 border border-sand-300 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none text-xs bg-white">
+                                <option value="Rasen & Außenflächen">Rasen &amp; Außenflächen</option>
+                                <option value="Hecken & Sträucher">Hecken &amp; Sträucher</option>
+                                <option value="Montage & Handgriffe">Montage &amp; Handgriffe</option>
+                                <option value="Objekt- & Tonnenservice">Objekt- &amp; Tonnenservice</option>
+                                <option value="Individuelle Anfrage / Sonstiges">Individuelle Anfrage / Mehrere Leistungen</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Ihre Nachricht / Details zur Aufgabe</label>
+                        <textarea id="form-message" name="Nachricht" rows="3" placeholder="Beschreiben Sie kurz, was erledigt werden soll..." class="w-full p-2.5 border border-sand-300 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none text-xs bg-white"></textarea>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="w-full bg-brand-700 hover:bg-brand-800 text-white font-semibold py-3 rounded-xl shadow-md transition-all text-xs flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Anfrage per E-Mail absenden</span>
+                        <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                    </button>
+                </form>
+
+                <div id="success-box" class="hidden text-center py-3 px-2 space-y-3">
+                    <div class="w-14 h-14 bg-brand-100 text-brand-700 rounded-full flex items-center justify-center text-2xl mx-auto shadow-inner border-2 border-white">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <span class="text-brand-700 font-semibold text-[10px] uppercase tracking-wider">Erfolgreich übermittelt</span>
+                        <h3 class="font-heading font-extrabold text-lg sm:text-xl text-slateDark mt-0.5">Vielen Dank für Ihre Anfrage!</h3>
+                        <p class="text-xs text-slate-600 max-w-md mx-auto">
+                            Ihre Nachricht wurde übermittelt. Ich melde mich zeitnah bei Ihnen.
+                        </p>
+                    </div>
+
+                    <button onclick="resetContactForm()" class="bg-brand-700 hover:bg-brand-800 text-white font-semibold py-2.5 px-5 rounded-xl text-xs inline-flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-rotate-left"></i> Weitere Anfrage stellen
+                    </button>
+                </div>
+
             </div>
         </div>
-    </footer>
-
-    <!-- Floating WhatsApp Button -->
-    <div class="fixed bottom-4 right-4 z-40">
-        <a href="https://wa.me/4915750155796" target="_blank" class="w-12 h-12 sm:w-14 sm:h-14 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-2xl flex items-center justify-center text-2xl sm:text-3xl transition-all transform hover:scale-110">
-            <i class="fa-brands fa-whatsapp"></i>
-        </a>
     </div>
+</section>
 
-    <!-- Legal Modal -->
-    <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white text-slateDark rounded-2xl max-w-xl w-full p-6 relative shadow-2xl text-xs sm:text-sm">
-            <button onclick="closeLegalModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slateDark text-xl cursor-pointer">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div id="legal-modal-content" class="space-y-3"></div>
+<!-- Footer -->
+<footer class="bg-brand-dark text-slate-400 py-6 border-t border-brand-900 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-3 text-center md:text-left">
+            <div class="flex items-center gap-2.5 justify-center">
+                <img src="logo.png" alt="GGG Logo" class="w-8 h-8 object-contain rounded-lg bg-white p-0.5">
+                <div>
+                    <span class="font-heading font-bold text-white block text-xs">GGG – Garten- &amp; Grundstücksservice Giesbrecht</span>
+                    <span class="text-[10px] text-slate-400">Inhaber: Mike Leon Giesbrecht | Lilienweg 8, 32584 Löhne</span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 text-xs justify-center">
+                <button onclick="openLegalModal('impressum')" class="hover:text-white transition-colors cursor-pointer">Impressum</button>
+                <button onclick="openLegalModal('datenschutz')" class="hover:text-white transition-colors cursor-pointer">Datenschutz</button>
+                <span class="text-slate-500">§ 19 UStG Kleinunternehmer.</span>
+            </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-white/5 text-center text-[10px] text-slate-500">
+            © <span id="year">2026</span> GGG Giesbrecht. Alle Rechte vorbehalten.
         </div>
     </div>
+</footer>
 
-    <!-- JavaScript Logik -->
-    <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
+<!-- Floating WhatsApp Button -->
+<div class="fixed bottom-4 right-4 z-40">
+    <a href="https://wa.me/4915750155796" target="_blank" class="w-12 h-12 sm:w-14 sm:h-14 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-2xl flex items-center justify-center text-2xl sm:text-3xl transition-all transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+</div>
 
-        const popupOpen = document.getElementById('nav-popup-open');
-        const popupClose = document.getElementById('nav-popup-close');
-        const popupNav = document.getElementById('nav-popup');
+<!-- Legal Modal -->
+<div id="legal-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-slateDark rounded-2xl max-w-xl w-full p-6 relative shadow-2xl text-xs sm:text-sm max-h-[85vh] overflow-y-auto custom-scrollbar">
+        <button onclick="closeLegalModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slateDark text-xl cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div id="legal-modal-content" class="space-y-3"></div>
+    </div>
+</div>
 
-        popupOpen.addEventListener('click', () => popupNav.classList.remove('hidden'));
-        popupClose.addEventListener('click', () => popupNav.classList.add('hidden'));
+<!-- JavaScript Logik -->
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-        function closeNavPopup() {
-            popupNav.classList.add('hidden');
+    // Navigation Pop-up
+    const popupOpen = document.getElementById('nav-popup-open');
+    const popupClose = document.getElementById('nav-popup-close');
+    const popupNav = document.getElementById('nav-popup');
+
+    popupOpen.addEventListener('click', () => popupNav.classList.remove('hidden'));
+    popupClose.addEventListener('click', () => popupNav.classList.add('hidden'));
+
+    function closeNavPopup() {
+        popupNav.classList.add('hidden');
+    }
+
+    // Standort-Basis: Lilienweg 8, 32584 Löhne
+    const BASE_COORDS = { lat: 52.1965, lon: 8.7145 };
+    let computedKm = 0;
+    let travelSurcharge = 0;
+    let addressResolved = false;
+
+    const addrInput = document.getElementById('calc-address');
+    const formLocation = document.getElementById('form-location');
+    const suggestBox = document.getElementById('address-suggestions');
+    const formSuggestBox = document.getElementById('form-address-suggestions');
+    const distStatus = document.getElementById('dist-status');
+
+    let suggestTimeout = null;
+    let formSuggestTimeout = null;
+
+    function formatPhotonFeature(f) {
+        const p = f.properties || {};
+        const streetPart = [p.street, p.housenumber].filter(Boolean).join(' ');
+        const cityName = p.city || p.town || p.village || p.municipality || '';
+        const districtPart = (p.district && p.district !== cityName) ? p.district : '';
+        const cityPart = [p.postcode, cityName, districtPart].filter(Boolean).join(' ');
+        const namePart = (!streetPart && p.name && p.name !== cityName) ? p.name : '';
+        return [namePart, streetPart, cityPart].filter(Boolean).join(', ');
+    }
+
+    function calcHaversineKm(lat1, lon1, lat2, lon2) {
+        const R = 6371;
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return Math.max(1, Math.round(R * c * 1.28)); // * 1.28 realistischer Straßenfaktor
+    }
+
+    async function queryPhotonGermany(query) {
+        const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&lat=${BASE_COORDS.lat}&lon=${BASE_COORDS.lon}&limit=6&lang=de&bbox=5.8,47.2,15.1,55.1`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data.features) return [];
+
+        const seen = new Set();
+        const results = [];
+        for (const f of data.features) {
+            const label = formatPhotonFeature(f);
+            if (label && !seen.has(label)) {
+                seen.add(label);
+                results.push({
+                    label,
+                    lon: f.geometry.coordinates[0],
+                    lat: f.geometry.coordinates[1]
+                });
+            }
+        }
+        return results;
+    }
+
+    addrInput.addEventListener('input', function() {
+        const query = this.value.trim();
+        formLocation.value = this.value;
+        addressResolved = false;
+
+        if (query.length < 3) {
+            suggestBox.classList.add('hidden');
+            computedKm = 0;
+            travelSurcharge = 0;
+            distStatus.innerHTML = '📍 Bis 10 km ab Löhne ist die Anfahrt komplett inklusive.';
+            updateTotalPrice();
+            return;
         }
 
-        const addrInput = document.getElementById('calc-address');
-        const formLocation = document.getElementById('form-location');
-        const formSuggestBox = document.getElementById('form-address-suggestions');
-        
-        if(addrInput && formLocation) {
-            addrInput.addEventListener('input', () => { formLocation.value = addrInput.value; });
-        }
-
-        const LOEHNE_COORDS = { lat: 52.1928, lon: 8.7183 }; 
-        let computedKm = 10;
-        const suggestBox = document.getElementById('address-suggestions');
-        const distStatus = document.getElementById('dist-status');
-        let suggestTimeout = null;
-        let formSuggestTimeout = null;
-
-        addrInput.addEventListener('input', function() {
-            const query = this.value.trim();
-            if (query.length < 3) {
-                suggestBox.classList.add('hidden');
-                distStatus.innerHTML = '📍 Bitte Standort eingeben (Anfahrt in Löhne inklusive).';
-                computedKm = 10;
-                return;
-            }
-            clearTimeout(suggestTimeout);
-            suggestTimeout = setTimeout(() => fetchFastSuggestions(query, suggestBox, (disp) => {
-                addrInput.value = disp;
-                formLocation.value = disp;
-            }), 200);
-        });
-
-        formLocation.addEventListener('input', function() {
-            const query = this.value.trim();
-            if (query.length < 3) {
-                formSuggestBox.classList.add('hidden');
-                return;
-            }
-            clearTimeout(formSuggestTimeout);
-            formSuggestTimeout = setTimeout(() => fetchFastSuggestions(query, formSuggestBox, (disp) => {
-                formLocation.value = disp;
-                addrInput.value = disp;
-            }), 200);
-        });
-
-        document.addEventListener('click', function(e) {
-            if (!addrInput.contains(e.target) && !suggestBox.contains(e.target)) {
-                suggestBox.classList.add('hidden');
-            }
-            if (!formLocation.contains(e.target) && !formSuggestBox.contains(e.target)) {
-                formSuggestBox.classList.add('hidden');
-            }
-        });
-
-        async function fetchFastSuggestions(query, targetBox, callback) {
+        clearTimeout(suggestTimeout);
+        suggestTimeout = setTimeout(async () => {
             try {
-                const res = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&lat=${LOEHNE_COORDS.lat}&lon=${LOEHNE_COORDS.lon}&limit=4&lang=de`);
-                const data = await res.json();
-                targetBox.innerHTML = '';
-                if (data.features && data.features.length > 0) {
-                    data.features.forEach(f => {
-                        const p = f.properties;
-                        let displayName = [p.street, p.housenumber, p.postcode, p.city || p.town || p.village].filter(Boolean).join(', ');
-                        if(!displayName) displayName = f.name || 'Ort';
-
+                const items = await queryPhotonGermany(query);
+                suggestBox.innerHTML = '';
+                if (items.length > 0) {
+                    items.forEach(item => {
                         const li = document.createElement('li');
-                        li.className = 'px-3 py-2 hover:bg-brand-50 cursor-pointer border-b border-sand-100 flex items-center gap-2 text-slateDark';
-                        li.innerHTML = `<i class="fa-solid fa-map-pin text-brand-500"></i><span>${displayName}</span>`;
-                        li.onclick = () => {
-                            callback(displayName);
-                            targetBox.classList.add('hidden');
-                            if(targetBox === suggestBox) {
-                                selectAddressAndCalculateRoute(displayName, f.geometry.coordinates[0], f.geometry.coordinates[1]);
-                            }
+                        li.className = 'px-3 py-2.5 hover:bg-brand-50 cursor-pointer border-b border-sand-100 flex items-center gap-2 text-slateDark';
+                        li.innerHTML = `<i class="fa-solid fa-map-pin text-brand-600 shrink-0"></i><span>${item.label}</span>`;
+                        li.onmousedown = (e) => {
+                            e.preventDefault();
+                            addrInput.value = item.label;
+                            formLocation.value = item.label;
+                            suggestBox.classList.add('hidden');
+                            calculateDistanceFromCoords(item.label, item.lon, item.lat);
                         };
-                        targetBox.appendChild(li);
+                        suggestBox.appendChild(li);
                     });
-                    targetBox.classList.remove('hidden');
+                    suggestBox.classList.remove('hidden');
                 } else {
-                    targetBox.classList.add('hidden');
-                }
-            } catch (e) { console.log(e); }
-        }
-
-        async function selectAddressAndCalculateRoute(displayName, lon, lat) {
-            distStatus.innerHTML = '<span class="text-brand-700"><i class="fa-solid fa-spinner animate-spin"></i> Berechne Strecke...</span>';
-            try {
-                const routeRes = await fetch(`https://router.project-osrm.org/route/v1/driving/${LOEHNE_COORDS.lon},${LOEHNE_COORDS.lat};${lon},${lat}?overview=false`);
-                const routeData = await routeRes.json();
-                if (routeData.routes && routeData.routes.length > 0) {
-                    computedKm = Math.max(1, Math.round(routeData.routes[0].distance / 1000));
-                    if (computedKm <= 10) {
-                        distStatus.innerHTML = `<span class="text-green-700 font-medium">📍 ${computedKm} km ab Löhne &rarr; <strong>Anfahrt INKLUSIVE</strong></span>`;
-                    } else {
-                        distStatus.innerHTML = `<span class="text-brand-900 font-medium">📍 ${computedKm} km ab Löhne &rarr; kleine Anfahrtspauschale</span>`;
-                    }
+                    suggestBox.classList.add('hidden');
                 }
             } catch (err) {
-                computedKm = 10;
-                distStatus.innerHTML = '<span class="text-amber-700">Standard-Anfahrt angewandt.</span>';
+                console.error(err);
             }
-        }
+        }, 220);
+    });
 
-        function updateTotalPrice() {
-            const checkboxes = document.querySelectorAll('input[name="calc-service"]:checked');
-            let total = 0;
-            checkboxes.forEach(cb => {
-                total += parseInt(cb.getAttribute('data-price')) || 0;
-            });
-            if(total === 0) total = 30;
-            document.getElementById('price-result').textContent = `ab ca. ${total},00 €`;
-        }
-        updateTotalPrice();
-
-        function selectServiceAndScroll(serviceName) {
-            const selectEl = document.getElementById('form-service');
-            for(let opt of selectEl.options) {
-                if(opt.value.toLowerCase().includes(serviceName.toLowerCase()) || serviceName.toLowerCase().includes(opt.value.toLowerCase())) {
-                    opt.selected = true;
-                    break;
-                }
-            }
-            document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function transferCalcToForm() {
-            const checkboxes = document.querySelectorAll('input[name="calc-service"]:checked');
-            let selectedNames = [];
-            checkboxes.forEach(cb => {
-                selectedNames.push(cb.parentElement.textContent.trim());
-            });
-
-            if(selectedNames.length > 0) {
-                const selectEl = document.getElementById('form-service');
-                selectEl.value = "Individuelle Extra-Anfrage";
-                document.getElementById('form-message').value = "Gewünschte Leistungen:\n- " + selectedNames.join("\n- ") + "\n\nRichtwert: " + document.getElementById('price-result').textContent;
-            }
-
-            document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function sendCalcToWhatsApp() {
-            const checkboxes = document.querySelectorAll('input[name="calc-service"]:checked');
-            let selectedNames = [];
-            checkboxes.forEach(cb => {
-                selectedNames.push(cb.parentElement.textContent.trim());
-            });
-            const address = document.getElementById('calc-address').value || 'Löhne';
-            const price = document.getElementById('price-result').textContent;
-            
-            const text = `Hallo Mike! Anfrage zur Preis-Orientierung:\n\nServices:\n- ${selectedNames.join('\n- ')}\nObjektort: ${address} (ca. ${computedKm} km)\nGesamt-Richtwert: ${price}\n\nLass uns dazu sprechen!`;
-            window.open(`https://wa.me/4915750155796?text=${encodeURIComponent(text)}`, '_blank');
-        }
-
-        document.getElementById('contact-form').addEventListener('submit', function(e) {
+    addrInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
             e.preventDefault();
-            const nameVal = document.getElementById('form-name').value;
-            const phoneVal = document.getElementById('form-phone').value;
-            const locVal = formLocation.value;
-            const msgVal = document.getElementById('form-message').value;
-            const serviceVal = document.getElementById('form-service').value;
+            suggestBox.classList.add('hidden');
+            triggerManualGeocode();
+        }
+    });
 
-            const submitBtn = document.getElementById('submit-btn');
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Sende...';
+    addrInput.addEventListener('blur', function() {
+        setTimeout(() => {
+            suggestBox.classList.add('hidden');
+            if (addrInput.value.trim().length >= 3 && !addressResolved) {
+                triggerManualGeocode();
+            }
+        }, 180);
+    });
 
-            const formData = {
-                access_key: '4584cbaa-159d-4858-b830-deeeadf822ee',
-                subject: 'Neue Alltagshelfer-Anfrage über GGG-Website! 🌿',
-                Name: nameVal,
-                Telefon: phoneVal,
-                Adresse: locVal,
-                Gewünschter_Service: serviceVal,
-                Nachricht: msgVal || 'Keine Nachricht angegeben'
-            };
+    async function triggerManualGeocode() {
+        const query = addrInput.value.trim();
+        if (query.length < 3) {
+            distStatus.innerHTML = '<span class="text-amber-700">⚠️ Bitte geben Sie mindestens einen Ort oder eine PLZ ein.</span>';
+            return;
+        }
+        distStatus.innerHTML = '<span class="text-brand-700"><i class="fa-solid fa-spinner animate-spin"></i> Suche Adresse &amp; berechne Entfernung...</span>';
+        try {
+            const items = await queryPhotonGermany(query);
+            if (items.length > 0) {
+                const best = items[0];
+                addrInput.value = best.label;
+                formLocation.value = best.label;
+                await calculateDistanceFromCoords(best.label, best.lon, best.lat);
+            } else {
+                distStatus.innerHTML = '<span class="text-amber-700">⚠️ Adresse nicht eindeutig gefunden – bitte Ort oder PLZ ergänzen (z. B. „Bünde“).</span>';
+            }
+        } catch (e) {
+            distStatus.innerHTML = '<span class="text-amber-700">⚠️ Verbindungsfehler bei der Adressprüfung.</span>';
+        }
+    }
 
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify(formData)
-            })
+    async function calculateDistanceFromCoords(label, lon, lat) {
+        addressResolved = true;
+        distStatus.innerHTML = '<span class="text-brand-700"><i class="fa-solid fa-spinner animate-spin"></i> Berechne Fahrstrecke ab Löhne...</span>';
+
+        try {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 3500);
+            const routeRes = await fetch(
+                `https://router.project-osrm.org/route/v1/driving/${BASE_COORDS.lon},${BASE_COORDS.lat};${lon},${lat}?overview=false`,
+                { signal: controller.signal }
+            );
+            clearTimeout(timeoutId);
+            const routeData = await routeRes.json();
+
+            if (routeData.routes && routeData.routes.length > 0) {
+                computedKm = Math.max(1, Math.round(routeData.routes[0].distance / 1000));
+            } else {
+                computedKm = calcHaversineKm(BASE_COORDS.lat, BASE_COORDS.lon, lat, lon);
+            }
+        } catch (err) {
+            computedKm = calcHaversineKm(BASE_COORDS.lat, BASE_COORDS.lon, lat, lon);
+        }
+
+        if (computedKm <= 10) {
+            travelSurcharge = 0;
+            distStatus.innerHTML = `<span class="text-green-700 font-semibold">✅ ${computedKm} km ab Löhne &rarr; Anfahrt inklusive (0 €)</span>`;
+        } else {
+            travelSurcharge = Math.round((computedKm - 10) * 0.60);
+            if (travelSurcharge < 5) travelSurcharge = 5;
+            distStatus.innerHTML = `<span class="text-brand-900 font-semibold">📍 ca. ${computedKm} km ab Löhne &rarr; inkl. kleiner Anfahrtspauschale (+${travelSurcharge} €)</span>`;
+        }
+
+        updateTotalPrice();
+    }
+
+    // Autocomplete im Kontaktformular
+    formLocation.addEventListener('input', function() {
+        const query = this.value.trim();
+        if (query.length < 3) {
+            formSuggestBox.classList.add('hidden');
+            return;
+        }
+        clearTimeout(formSuggestTimeout);
+        formSuggestTimeout = setTimeout(async () => {
+            try {
+                const items = await queryPhotonGermany(query);
+                formSuggestBox.innerHTML = '';
+                if (items.length > 0) {
+                    items.forEach(item => {
+                        const li = document.createElement('li');
+                        li.className = 'px-3 py-2 hover:bg-brand-50 cursor-pointer border-b border-sand-100 flex items-center gap-2 text-slateDark';
+                        li.innerHTML = `<i class="fa-solid fa-map-pin text-brand-600 shrink-0"></i><span>${item.label}</span>`;
+                        li.onmousedown = (e) => {
+                            e.preventDefault();
+                            formLocation.value = item.label;
+                            addrInput.value = item.label;
+                            formSuggestBox.classList.add('hidden');
+                        };
+                        formSuggestBox.appendChild(li);
+                    });
+                    formSuggestBox.classList.remove('hidden');
+                } else {
+                    formSuggestBox.classList.add('hidden');
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }, 220);
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!addrInput.contains(e.target) && !suggestBox.contains(e.target)) {
+            suggestBox.classList.add('hidden');
+        }
+        if (!formLocation.contains(e.target) && !formSuggestBox.contains(e.target)) {
+            formSuggestBox.classList.add('hidden');
+        }
+    });
+
+    // Preis-Orientierung (Schätzung als Spanne ohne Einzelpreise)
+    function updateTotalPrice() {
+        const checkboxes = document.querySelectorAll('input[name="calc-service"]:checked');
+        let baseTotal = 0;
+        checkboxes.forEach(cb => {
+            baseTotal += parseInt(cb.getAttribute('data-price'), 10) || 0;
+        });
+
+        if (baseTotal === 0) {
+            document.getElementById('price-result').textContent = 'ab ca. 30 €';
+            return;
+        }
+
+        const totalWithTravel = baseTotal + travelSurcharge;
+        const minEstimate = Math.max(25, Math.round((totalWithTravel * 0.9) / 5) * 5);
+        const maxEstimate = Math.round((totalWithTravel * 1.25) / 5) * 5;
+
+        document.getElementById('price-result').textContent = `ca. ${minEstimate} € – ${maxEstimate} €`;
+    }
+    updateTotalPrice();
+
+    function selectServiceAndScroll(serviceName) {
+        const selectEl = document.getElementById('form-service');
+        let matched = false;
+        for (let opt of selectEl.options) {
+            if (opt.value.toLowerCase() === serviceName.toLowerCase()) {
+                opt.selected = true;
+                matched = true;
+                break;
+            }
+        }
+        if (!matched) {
+            selectEl.value = 'Individuelle Anfrage / Sonstiges';
+        }
+        document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function transferCalcToForm() {
+        const checkboxes = document.querySelectorAll('input[name="calc-service"]:checked');
+        const selectedNames = Array.from(checkboxes).map(cb => cb.value);
+
+        const selectEl = document.getElementById('form-service');
+        if (selectedNames.length === 1) {
+            selectServiceAndScroll(selectedNames[0]);
+        } else {
+            selectEl.value = 'Individuelle Anfrage / Sonstiges';
+        }
+
+        const distInfo = computedKm > 0 ? `\nObjektort: ${addrInput.value} (ca. ${computedKm} km ab Löhne)` : (addrInput.value ? `\nObjektort: ${addrInput.value}` : '');
+        const priceText = document.getElementById('price-result').textContent;
+
+        if (selectedNames.length > 0) {
+            document.getElementById('form-message').value =
+                `Gewünschte Bereiche:\n- ${selectedNames.join('\n- ')}${distInfo}\nUnverbindliche Preis-Orientierung: ${priceText}`;
+        }
+
+        document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function sendCalcToWhatsApp() {
+        const checkboxes = document.querySelectorAll('input[name="calc-service"]:checked');
+        const selectedNames = Array.from(checkboxes).map(cb => cb.value);
+        const address = addrInput.value.trim() || 'Löhne';
+        const distPart = computedKm > 0 ? ` (ca. ${computedKm} km ab Löhne)` : '';
+        const price = document.getElementById('price-result').textContent;
+
+        const serviceList = selectedNames.length > 0 ? selectedNames.join('\n- ') : 'Allgemeine Anfrage';
+        const text = `Hallo Mike! Anfrage über deine Website:\n\nBereiche:\n- ${serviceList}\nObjektort: ${address}${distPart}\nPreis-Orientierung: ${price}\n\nWann hättest du Zeit für eine kurze Abstimmung?`;
+        window.open(`https://wa.me/4915750155796?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // Kontaktformular Versand
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nameVal = document.getElementById('form-name').value;
+        const phoneVal = document.getElementById('form-phone').value;
+        const locVal = formLocation.value;
+        const msgVal = document.getElementById('form-message').value;
+        const serviceVal = document.getElementById('form-service').value;
+
+        const submitBtn = document.getElementById('submit-btn');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Sende...';
+
+        const formData = {
+            access_key: 'DEIN-ACCESS-KEY-HIER-EINTRAGEN',
+            subject: 'Neue Anfrage über GGG-Website! 🌿',
+            Name: nameVal,
+            Telefon: phoneVal,
+            Adresse: locVal,
+            Gewünschter_Service: serviceVal,
+            Nachricht: msgVal || 'Keine Nachricht angegeben'
+        };
+
+        fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(formData)
+        })
             .then(async (response) => {
                 let json = await response.json();
                 if (response.status === 200) {
@@ -871,27 +1031,28 @@
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = '<span>Anfrage per E-Mail absenden</span>';
             });
-        });
+    });
 
-        function resetContactForm() {
-            document.getElementById('contact-form').reset();
-            document.getElementById('success-box').classList.add('hidden');
-            document.getElementById('contact-form').classList.remove('hidden');
-            const submitBtn = document.getElementById('submit-btn');
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = '<span>Anfrage per E-Mail absenden</span>';
-        }
+    function resetContactForm() {
+        document.getElementById('contact-form').reset();
+        document.getElementById('success-box').classList.add('hidden');
+        document.getElementById('contact-form').classList.remove('hidden');
+        const submitBtn = document.getElementById('submit-btn');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Anfrage per E-Mail absenden</span>';
+    }
 
-        function openLegalModal(type) {
-            const modal = document.getElementById('legal-modal');
-            const content = document.getElementById('legal-modal-content');
-            if (type === 'impressum') {
-                content.innerHTML = `
+    // Impressum & Datenschutz Modal
+    function openLegalModal(type) {
+        const modal = document.getElementById('legal-modal');
+        const content = document.getElementById('legal-modal-content');
+        if (type === 'impressum') {
+            content.innerHTML = `
                     <h3 class="font-heading font-bold text-lg text-slateDark mb-2">Impressum</h3>
                     <p><strong>Angaben gemäß § 5 TMG:</strong><br>
-                    GGG – Garten &amp; Grundstücksservice Giesbrecht<br>
+                    GGG – Garten- &amp; Grundstücksservice Giesbrecht<br>
                     Mike Leon Giesbrecht<br>
-                    Lilienweg &amp; 8<br>
+                    Lilienweg 8<br>
                     32584 Löhne</p>
                     <p><strong>Kontakt:</strong><br>
                     Telefon: +49 (0) 1575 0155796<br>
@@ -899,12 +1060,20 @@
                     <p><strong>Umsatzsteuer:</strong><br>
                     Kleinunternehmer gemäß § 19 UStG, daher wird keine Umsatzsteuer ausgewiesen.</p>
                 `;
-            } else {
-                content.innerHTML = `<h3 class="font-heading font-bold text-lg text-slateDark mb-2">Datenschutz</h3><p>Ihre übermittelten Daten werden vertraulich und ausschließlich zur Kontaktaufnahme verwendet.</p>`;
-            }
-            modal.classList.remove('hidden');
+        } else {
+            content.innerHTML = `
+                    <h3 class="font-heading font-bold text-lg text-slateDark mb-2">Datenschutzerklärung</h3>
+                    <p><strong>1. Verantwortlicher</strong><br>
+                    GGG – Garten- &amp; Grundstücksservice Giesbrecht, Mike Leon Giesbrecht, Lilienweg 8, 32584 Löhne, E-Mail: info@ggg-loehne.de.</p>
+                    <p><strong>2. Kontaktaufnahme</strong><br>
+                    Wenn Sie uns per Kontaktformular, E-Mail oder WhatsApp anfragen, werden Ihre Angaben inklusive der angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.</p>
+                    <p><strong>3. Adresssuche &amp; Entfernungsberechnung</strong><br>
+                    Bei Nutzung der freiwilligen Standort-Suche im Preis-Check werden Ihre eingegebenen Adressdaten zur Ermittlung der Entfernung an die Dienste Photon (Komoot) und OSRM übermittelt.</p>
+                `;
         }
-        function closeLegalModal() { document.getElementById('legal-modal').classList.add('hidden'); }
-    </script>
+        modal.classList.remove('hidden');
+    }
+    function closeLegalModal() { document.getElementById('legal-modal').classList.add('hidden'); }
+</script>
 </body>
 </html>
