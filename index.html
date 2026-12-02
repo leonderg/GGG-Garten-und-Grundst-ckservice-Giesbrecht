@@ -92,7 +92,7 @@
         </div>
         <div class="flex items-center gap-3 font-medium">
             <a href="tel:+4915750155796" class="hover:text-brand-500 transition-colors flex items-center gap-1"><i class="fa-solid fa-phone text-brand-500"></i> +49 1575 0155796</a>
-            <a href="https://wa.me/4915750155796" target="_blank" class="hover:text-brand-500 transition-colors flex items-center gap-1"><i class="fa-brands fa-whatsapp text-green-400 text-sm"></i> WhatsApp</a>
+            <a href="https://wa.me/4915750155796" target="_blank" rel="noopener noreferrer" class="hover:text-brand-500 transition-colors flex items-center gap-1"><i class="fa-brands fa-whatsapp text-green-400 text-sm"></i> WhatsApp</a>
         </div>
     </div>
 </div>
@@ -105,7 +105,7 @@
                 <img src="logo.png" alt="GGG Logo" class="h-10 sm:h-12 w-auto object-contain">
             </a>
 
-            <button id="nav-popup-open" class="bg-brand-700 hover:bg-brand-800 text-white p-2.5 sm:px-4 rounded-xl flex items-center gap-2 font-semibold text-xs sm:text-sm transition-all shadow-md cursor-pointer">
+            <button type="button" id="nav-popup-open" class="bg-brand-700 hover:bg-brand-800 text-white p-2.5 sm:px-4 rounded-xl flex items-center gap-2 font-semibold text-xs sm:text-sm transition-all shadow-md cursor-pointer">
                 <i class="fa-solid fa-bars text-lg"></i>
                 <span>Menü</span>
             </button>
@@ -120,7 +120,7 @@
             <img src="logo.png" alt="GGG Logo" class="h-10 w-auto object-contain bg-white rounded-lg p-1">
             <span class="font-heading font-bold text-base sm:text-lg text-white">GGG Giesbrecht</span>
         </div>
-        <button id="nav-popup-close" class="p-2 text-slate-300 hover:text-white text-2xl sm:text-3xl focus:outline-none cursor-pointer">
+        <button type="button" id="nav-popup-close" class="p-2 text-slate-300 hover:text-white text-2xl sm:text-3xl focus:outline-none cursor-pointer">
             <i class="fa-solid fa-xmark"></i>
         </button>
     </div>
@@ -141,7 +141,7 @@
             <a href="tel:+4915750155796" class="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-xl flex items-center gap-2">
                 <i class="fa-solid fa-phone text-brand-400"></i> +49 1575 0155796
             </a>
-            <a href="https://wa.me/4915750155796" target="_blank" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-xl flex items-center gap-2">
+            <a href="https://wa.me/4915750155796" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-xl flex items-center gap-2">
                 <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp
             </a>
         </div>
@@ -171,7 +171,7 @@
                         <span>Preis-Orientierung berechnen</span>
                         <i class="fa-solid fa-calculator"></i>
                     </a>
-                    <a href="https://wa.me/4915750155796?text=Hallo%20Mike,%20ich%20habe%20eine%20Anfrage%20rund%20um%20Haus%20%26%20Grundst%C3%BCck." target="_blank" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 font-semibold px-6 py-3.5 rounded-xl text-center transition-all flex items-center justify-center gap-2 text-sm">
+                    <a href="https://wa.me/4915750155796?text=Hallo%20Mike,%20ich%20habe%20eine%20Anfrage%20rund%20um%20Haus%20%26%20Grundst%C3%BCck." target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 font-semibold px-6 py-3.5 rounded-xl text-center transition-all flex items-center justify-center gap-2 text-sm">
                         <i class="fa-brands fa-whatsapp text-green-400 text-base"></i>
                         <span>WhatsApp Chat</span>
                     </a>
@@ -263,7 +263,7 @@
             <p class="text-[11px] text-slate-400 mt-1.5 block sm:hidden"><i class="fa-solid fa-arrow-right-arrow-left mr-1"></i> Wischen Sie durch die Bereiche</p>
         </div>
 
-        <!-- 4 Kompakte Hauptbereiche (Horizontal Swipe auf Handy, 2x2 / 4er Grid auf Desktop) -->
+        <!-- 4 Kompakte Hauptbereiche -->
         <div class="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible no-scrollbar pb-3 sm:pb-0 snap-x snap-mandatory">
 
             <!-- 1. Rasen & Außenflächen -->
@@ -283,7 +283,7 @@
                         <span class="text-[11px] bg-sand-100 text-slateDark font-medium px-2.5 py-1 rounded-lg border border-sand-200">Terrassenreinigung</span>
                     </div>
                 </div>
-                <button onclick="selectServiceAndScroll('Rasen & Außenflächen')" class="w-full bg-brand-dark hover:bg-brand-700 text-white font-semibold py-2.5 px-3 rounded-xl transition-all text-xs flex items-center justify-center gap-2 cursor-pointer">
+                <button type="button" onclick="selectServiceAndScroll('Rasen & Außenflächen')" class="w-full bg-brand-dark hover:bg-brand-700 text-white font-semibold py-2.5 px-3 rounded-xl transition-all text-xs flex items-center justify-center gap-2 cursor-pointer">
                     <span>Anfragen</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </button>
@@ -306,7 +306,7 @@
                         <span class="text-[11px] bg-sand-100 text-slateDark font-medium px-2.5 py-1 rounded-lg border border-sand-200">Grünschnitt-Entsorgung</span>
                     </div>
                 </div>
-                <button onclick="selectServiceAndScroll('Hecken & Sträucher')" class="w-full bg-brand-dark hover:bg-brand-700 text-white font-semibold py-2.5 px-3 rounded-xl transition-all text-xs flex items-center justify-center gap-2 cursor-pointer">
+                <button type="button" onclick="selectServiceAndScroll('Hecken & Sträucher')" class="w-full bg-brand-dark hover:bg-brand-700 text-white font-semibold py-2.5 px-3 rounded-xl transition-all text-xs flex items-center justify-center gap-2 cursor-pointer">
                     <span>Anfragen</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </button>
@@ -329,7 +329,7 @@
                         <span class="text-[11px] bg-sand-100 text-slateDark font-medium px-2.5 py-1 rounded-lg border border-sand-200">Keller &amp; Ordnung</span>
                     </div>
                 </div>
-                <button onclick="selectServiceAndScroll('Montage & Handgriffe')" class="w-full bg-brand-dark hover:bg-brand-700 text-white font-semibold py-2.5 px-3 rounded-xl transition-all text-xs flex items-center justify-center gap-2 cursor-pointer">
+                <button type="button" onclick="selectServiceAndScroll('Montage & Handgriffe')" class="w-full bg-brand-dark hover:bg-brand-700 text-white font-semibold py-2.5 px-3 rounded-xl transition-all text-xs flex items-center justify-center gap-2 cursor-pointer">
                     <span>Anfragen</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </button>
@@ -352,7 +352,7 @@
                         <span class="text-[11px] bg-sand-100 text-slateDark font-medium px-2.5 py-1 rounded-lg border border-sand-200">Urlaubsvertretung</span>
                     </div>
                 </div>
-                <button onclick="selectServiceAndScroll('Objekt- & Tonnenservice')" class="w-full bg-brand-dark hover:bg-brand-700 text-white font-semibold py-2.5 px-3 rounded-xl transition-all text-xs flex items-center justify-center gap-2 cursor-pointer">
+                <button type="button" onclick="selectServiceAndScroll('Objekt- & Tonnenservice')" class="w-full bg-brand-dark hover:bg-brand-700 text-white font-semibold py-2.5 px-3 rounded-xl transition-all text-xs flex items-center justify-center gap-2 cursor-pointer">
                     <span>Anfragen</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </button>
@@ -373,7 +373,7 @@
                     </p>
                 </div>
             </div>
-            <button onclick="selectServiceAndScroll('Individuelle Anfrage / Sonstiges')" class="w-full md:w-auto shrink-0 bg-brand-600 hover:bg-brand-500 text-white font-semibold px-5 py-2.5 rounded-xl text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md">
+            <button type="button" onclick="selectServiceAndScroll('Individuelle Anfrage / Sonstiges')" class="w-full md:w-auto shrink-0 bg-brand-600 hover:bg-brand-500 text-white font-semibold px-5 py-2.5 rounded-xl text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md">
                 <span>Wunschaufgabe anfragen</span>
                 <i class="fa-solid fa-paper-plane text-[10px]"></i>
             </button>
@@ -381,7 +381,7 @@
     </div>
 </section>
 
-<!-- Preis-Orientierung / Kalkulator (Abgestimmt auf die 4 kompakten Bereiche + individuelle Aufgaben, ohne Einzelpreise) -->
+<!-- Preis-Orientierung / Kalkulator -->
 <section id="kalkulator" class="py-10 sm:py-16 bg-brand-dark text-white relative">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-6">
@@ -552,7 +552,7 @@
                         </div>
                         <div>
                             <span class="block text-[10px] text-slate-400">WhatsApp Blitz-Kontakt</span>
-                            <a href="https://wa.me/4915750155796" target="_blank" class="font-bold text-green-700 hover:underline">Nachricht senden</a>
+                            <a href="https://wa.me/4915750155796" target="_blank" rel="noopener noreferrer" class="font-bold text-green-700 hover:underline">Nachricht senden</a>
                         </div>
                     </div>
 
@@ -628,7 +628,7 @@
                         </p>
                     </div>
 
-                    <button onclick="resetContactForm()" class="bg-brand-700 hover:bg-brand-800 text-white font-semibold py-2.5 px-5 rounded-xl text-xs inline-flex items-center gap-2 cursor-pointer">
+                    <button type="button" onclick="resetContactForm()" class="bg-brand-700 hover:bg-brand-800 text-white font-semibold py-2.5 px-5 rounded-xl text-xs inline-flex items-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-rotate-left"></i> Weitere Anfrage stellen
                     </button>
                 </div>
@@ -651,8 +651,8 @@
             </div>
 
             <div class="flex flex-wrap gap-3 text-xs justify-center">
-                <button onclick="openLegalModal('impressum')" class="hover:text-white transition-colors cursor-pointer">Impressum</button>
-                <button onclick="openLegalModal('datenschutz')" class="hover:text-white transition-colors cursor-pointer">Datenschutz</button>
+                <button type="button" onclick="openLegalModal('impressum')" class="hover:text-white transition-colors cursor-pointer">Impressum</button>
+                <button type="button" onclick="openLegalModal('datenschutz')" class="hover:text-white transition-colors cursor-pointer">Datenschutz</button>
                 <span class="text-slate-500">§ 19 UStG Kleinunternehmer.</span>
             </div>
         </div>
@@ -665,7 +665,7 @@
 
 <!-- Floating WhatsApp Button -->
 <div class="fixed bottom-4 right-4 z-40">
-    <a href="https://wa.me/4915750155796" target="_blank" class="w-12 h-12 sm:w-14 sm:h-14 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-2xl flex items-center justify-center text-2xl sm:text-3xl transition-all transform hover:scale-110">
+    <a href="https://wa.me/4915750155796" target="_blank" rel="noopener noreferrer" class="w-12 h-12 sm:w-14 sm:h-14 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-2xl flex items-center justify-center text-2xl sm:text-3xl transition-all transform hover:scale-110">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 </div>
@@ -673,7 +673,7 @@
 <!-- Legal Modal -->
 <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white text-slateDark rounded-2xl max-w-xl w-full p-6 relative shadow-2xl text-xs sm:text-sm max-h-[85vh] overflow-y-auto custom-scrollbar">
-        <button onclick="closeLegalModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slateDark text-xl cursor-pointer">
+        <button type="button" onclick="closeLegalModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slateDark text-xl cursor-pointer">
             <i class="fa-solid fa-xmark"></i>
         </button>
         <div id="legal-modal-content" class="space-y-3"></div>
@@ -682,18 +682,32 @@
 
 <!-- JavaScript Logik -->
 <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    // Falls die Seite mit alten Query-Parametern (?Name=...) aufgerufen wurde, URL sauber bereinigen
+    if (window.location.search && window.location.search.includes('Name=')) {
+        window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+    }
+
+    const yearEl = document.getElementById('year');
+    if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+    }
 
     // Navigation Pop-up
     const popupOpen = document.getElementById('nav-popup-open');
     const popupClose = document.getElementById('nav-popup-close');
     const popupNav = document.getElementById('nav-popup');
 
-    popupOpen.addEventListener('click', () => popupNav.classList.remove('hidden'));
-    popupClose.addEventListener('click', () => popupNav.classList.add('hidden'));
+    if (popupOpen && popupNav) {
+        popupOpen.addEventListener('click', () => popupNav.classList.remove('hidden'));
+    }
+    if (popupClose && popupNav) {
+        popupClose.addEventListener('click', () => popupNav.classList.add('hidden'));
+    }
 
     function closeNavPopup() {
-        popupNav.classList.add('hidden');
+        if (popupNav) {
+            popupNav.classList.add('hidden');
+        }
     }
 
     // Standort-Basis: Lilienweg 8, 32584 Löhne
@@ -729,7 +743,7 @@
             Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
             Math.sin(dLon / 2) * Math.sin(dLon / 2);
         const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        return Math.max(1, Math.round(R * c * 1.28)); // * 1.28 realistischer Straßenfaktor
+        return Math.max(1, Math.round(R * c * 1.28));
     }
 
     async function queryPhotonGermany(query) {
@@ -754,67 +768,75 @@
         return results;
     }
 
-    addrInput.addEventListener('input', function() {
-        const query = this.value.trim();
-        formLocation.value = this.value;
-        addressResolved = false;
-
-        if (query.length < 3) {
-            suggestBox.classList.add('hidden');
-            computedKm = 0;
-            travelSurcharge = 0;
-            distStatus.innerHTML = '📍 Bis 10 km ab Löhne ist die Anfahrt komplett inklusive.';
-            updateTotalPrice();
-            return;
-        }
-
-        clearTimeout(suggestTimeout);
-        suggestTimeout = setTimeout(async () => {
-            try {
-                const items = await queryPhotonGermany(query);
-                suggestBox.innerHTML = '';
-                if (items.length > 0) {
-                    items.forEach(item => {
-                        const li = document.createElement('li');
-                        li.className = 'px-3 py-2.5 hover:bg-brand-50 cursor-pointer border-b border-sand-100 flex items-center gap-2 text-slateDark';
-                        li.innerHTML = `<i class="fa-solid fa-map-pin text-brand-600 shrink-0"></i><span>${item.label}</span>`;
-                        li.onmousedown = (e) => {
-                            e.preventDefault();
-                            addrInput.value = item.label;
-                            formLocation.value = item.label;
-                            suggestBox.classList.add('hidden');
-                            calculateDistanceFromCoords(item.label, item.lon, item.lat);
-                        };
-                        suggestBox.appendChild(li);
-                    });
-                    suggestBox.classList.remove('hidden');
-                } else {
-                    suggestBox.classList.add('hidden');
-                }
-            } catch (err) {
-                console.error(err);
+    if (addrInput) {
+        addrInput.addEventListener('input', function() {
+            const query = this.value.trim();
+            if (formLocation) {
+                formLocation.value = this.value;
             }
-        }, 220);
-    });
+            addressResolved = false;
 
-    addrInput.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            suggestBox.classList.add('hidden');
-            triggerManualGeocode();
-        }
-    });
+            if (query.length < 3) {
+                if (suggestBox) suggestBox.classList.add('hidden');
+                computedKm = 0;
+                travelSurcharge = 0;
+                if (distStatus) {
+                    distStatus.innerHTML = '📍 Bis 10 km ab Löhne ist die Anfahrt komplett inklusive.';
+                }
+                updateTotalPrice();
+                return;
+            }
 
-    addrInput.addEventListener('blur', function() {
-        setTimeout(() => {
-            suggestBox.classList.add('hidden');
-            if (addrInput.value.trim().length >= 3 && !addressResolved) {
+            clearTimeout(suggestTimeout);
+            suggestTimeout = setTimeout(async () => {
+                try {
+                    const items = await queryPhotonGermany(query);
+                    if (!suggestBox) return;
+                    suggestBox.innerHTML = '';
+                    if (items.length > 0) {
+                        items.forEach(item => {
+                            const li = document.createElement('li');
+                            li.className = 'px-3 py-2.5 hover:bg-brand-50 cursor-pointer border-b border-sand-100 flex items-center gap-2 text-slateDark';
+                            li.innerHTML = `<i class="fa-solid fa-map-pin text-brand-600 shrink-0"></i><span>${item.label}</span>`;
+                            li.onmousedown = (e) => {
+                                e.preventDefault();
+                                addrInput.value = item.label;
+                                if (formLocation) formLocation.value = item.label;
+                                suggestBox.classList.add('hidden');
+                                calculateDistanceFromCoords(item.label, item.lon, item.lat);
+                            };
+                            suggestBox.appendChild(li);
+                        });
+                        suggestBox.classList.remove('hidden');
+                    } else {
+                        suggestBox.classList.add('hidden');
+                    }
+                } catch (err) {
+                    console.error(err);
+                }
+            }, 220);
+        });
+
+        addrInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                if (suggestBox) suggestBox.classList.add('hidden');
                 triggerManualGeocode();
             }
-        }, 180);
-    });
+        });
+
+        addrInput.addEventListener('blur', function() {
+            setTimeout(() => {
+                if (suggestBox) suggestBox.classList.add('hidden');
+                if (addrInput.value.trim().length >= 3 && !addressResolved) {
+                    triggerManualGeocode();
+                }
+            }, 180);
+        });
+    }
 
     async function triggerManualGeocode() {
+        if (!addrInput || !distStatus) return;
         const query = addrInput.value.trim();
         if (query.length < 3) {
             distStatus.innerHTML = '<span class="text-amber-700">⚠️ Bitte geben Sie mindestens einen Ort oder eine PLZ ein.</span>';
@@ -826,7 +848,7 @@
             if (items.length > 0) {
                 const best = items[0];
                 addrInput.value = best.label;
-                formLocation.value = best.label;
+                if (formLocation) formLocation.value = best.label;
                 await calculateDistanceFromCoords(best.label, best.lon, best.lat);
             } else {
                 distStatus.innerHTML = '<span class="text-amber-700">⚠️ Adresse nicht eindeutig gefunden – bitte Ort oder PLZ ergänzen (z. B. „Bünde“).</span>';
@@ -838,7 +860,9 @@
 
     async function calculateDistanceFromCoords(label, lon, lat) {
         addressResolved = true;
-        distStatus.innerHTML = '<span class="text-brand-700"><i class="fa-solid fa-spinner animate-spin"></i> Berechne Fahrstrecke ab Löhne...</span>';
+        if (distStatus) {
+            distStatus.innerHTML = '<span class="text-brand-700"><i class="fa-solid fa-spinner animate-spin"></i> Berechne Fahrstrecke ab Löhne...</span>';
+        }
 
         try {
             const controller = new AbortController();
@@ -859,64 +883,72 @@
             computedKm = calcHaversineKm(BASE_COORDS.lat, BASE_COORDS.lon, lat, lon);
         }
 
-        if (computedKm <= 10) {
-            travelSurcharge = 0;
-            distStatus.innerHTML = `<span class="text-green-700 font-semibold">✅ ${computedKm} km ab Löhne &rarr; Anfahrt inklusive (0 €)</span>`;
-        } else {
-            travelSurcharge = Math.round((computedKm - 10) * 0.60);
-            if (travelSurcharge < 5) travelSurcharge = 5;
-            distStatus.innerHTML = `<span class="text-brand-900 font-semibold">📍 ca. ${computedKm} km ab Löhne &rarr; inkl. kleiner Anfahrtspauschale (+${travelSurcharge} €)</span>`;
+        if (distStatus) {
+            if (computedKm <= 10) {
+                travelSurcharge = 0;
+                distStatus.innerHTML = `<span class="text-green-700 font-semibold">✅ ${computedKm} km ab Löhne &rarr; Anfahrt inklusive (0 €)</span>`;
+            } else {
+                travelSurcharge = Math.round((computedKm - 10) * 0.60);
+                if (travelSurcharge < 5) travelSurcharge = 5;
+                distStatus.innerHTML = `<span class="text-brand-900 font-semibold">📍 ca. ${computedKm} km ab Löhne &rarr; inkl. kleiner Anfahrtspauschale (+${travelSurcharge} €)</span>`;
+            }
         }
 
         updateTotalPrice();
     }
 
     // Autocomplete im Kontaktformular
-    formLocation.addEventListener('input', function() {
-        const query = this.value.trim();
-        if (query.length < 3) {
-            formSuggestBox.classList.add('hidden');
-            return;
-        }
-        clearTimeout(formSuggestTimeout);
-        formSuggestTimeout = setTimeout(async () => {
-            try {
-                const items = await queryPhotonGermany(query);
-                formSuggestBox.innerHTML = '';
-                if (items.length > 0) {
-                    items.forEach(item => {
-                        const li = document.createElement('li');
-                        li.className = 'px-3 py-2 hover:bg-brand-50 cursor-pointer border-b border-sand-100 flex items-center gap-2 text-slateDark';
-                        li.innerHTML = `<i class="fa-solid fa-map-pin text-brand-600 shrink-0"></i><span>${item.label}</span>`;
-                        li.onmousedown = (e) => {
-                            e.preventDefault();
-                            formLocation.value = item.label;
-                            addrInput.value = item.label;
-                            formSuggestBox.classList.add('hidden');
-                        };
-                        formSuggestBox.appendChild(li);
-                    });
-                    formSuggestBox.classList.remove('hidden');
-                } else {
-                    formSuggestBox.classList.add('hidden');
-                }
-            } catch (e) {
-                console.error(e);
+    if (formLocation) {
+        formLocation.addEventListener('input', function() {
+            const query = this.value.trim();
+            if (query.length < 3) {
+                if (formSuggestBox) formSuggestBox.classList.add('hidden');
+                return;
             }
-        }, 220);
-    });
+            clearTimeout(formSuggestTimeout);
+            formSuggestTimeout = setTimeout(async () => {
+                try {
+                    const items = await queryPhotonGermany(query);
+                    if (!formSuggestBox) return;
+                    formSuggestBox.innerHTML = '';
+                    if (items.length > 0) {
+                        items.forEach(item => {
+                            const li = document.createElement('li');
+                            li.className = 'px-3 py-2 hover:bg-brand-50 cursor-pointer border-b border-sand-100 flex items-center gap-2 text-slateDark';
+                            li.innerHTML = `<i class="fa-solid fa-map-pin text-brand-600 shrink-0"></i><span>${item.label}</span>`;
+                            li.onmousedown = (e) => {
+                                e.preventDefault();
+                                formLocation.value = item.label;
+                                if (addrInput) addrInput.value = item.label;
+                                formSuggestBox.classList.add('hidden');
+                            };
+                            formSuggestBox.appendChild(li);
+                        });
+                        formSuggestBox.classList.remove('hidden');
+                    } else {
+                        formSuggestBox.classList.add('hidden');
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
+            }, 220);
+        });
+    }
 
     document.addEventListener('click', function(e) {
-        if (!addrInput.contains(e.target) && !suggestBox.contains(e.target)) {
+        if (addrInput && suggestBox && !addrInput.contains(e.target) && !suggestBox.contains(e.target)) {
             suggestBox.classList.add('hidden');
         }
-        if (!formLocation.contains(e.target) && !formSuggestBox.contains(e.target)) {
+        if (formLocation && formSuggestBox && !formLocation.contains(e.target) && !formSuggestBox.contains(e.target)) {
             formSuggestBox.classList.add('hidden');
         }
     });
 
     // Preis-Orientierung (Schätzung als Spanne ohne Einzelpreise)
     function updateTotalPrice() {
+        const resultEl = document.getElementById('price-result');
+        if (!resultEl) return;
+
         const checkboxes = document.querySelectorAll('input[name="calc-service"]:checked');
         let baseTotal = 0;
         checkboxes.forEach(cb => {
@@ -924,7 +956,7 @@
         });
 
         if (baseTotal === 0) {
-            document.getElementById('price-result').textContent = 'ab ca. 30 €';
+            resultEl.textContent = 'ab ca. 30 €';
             return;
         }
 
@@ -932,24 +964,29 @@
         const minEstimate = Math.max(25, Math.round((totalWithTravel * 0.9) / 5) * 5);
         const maxEstimate = Math.round((totalWithTravel * 1.25) / 5) * 5;
 
-        document.getElementById('price-result').textContent = `ca. ${minEstimate} € – ${maxEstimate} €`;
+        resultEl.textContent = `ca. ${minEstimate} € – ${maxEstimate} €`;
     }
     updateTotalPrice();
 
     function selectServiceAndScroll(serviceName) {
         const selectEl = document.getElementById('form-service');
-        let matched = false;
-        for (let opt of selectEl.options) {
-            if (opt.value.toLowerCase() === serviceName.toLowerCase()) {
-                opt.selected = true;
-                matched = true;
-                break;
+        if (selectEl) {
+            let matched = false;
+            for (const opt of selectEl.options) {
+                if (opt.value.toLowerCase() === serviceName.toLowerCase()) {
+                    opt.selected = true;
+                    matched = true;
+                    break;
+                }
+            }
+            if (!matched) {
+                selectEl.value = 'Individuelle Anfrage / Sonstiges';
             }
         }
-        if (!matched) {
-            selectEl.value = 'Individuelle Anfrage / Sonstiges';
+        const contactSection = document.getElementById('kontakt');
+        if (contactSection) {
+            contactSection.scrollIntoView({ behavior: 'smooth' });
         }
-        document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
     }
 
     function transferCalcToForm() {
@@ -957,123 +994,156 @@
         const selectedNames = Array.from(checkboxes).map(cb => cb.value);
 
         const selectEl = document.getElementById('form-service');
-        if (selectedNames.length === 1) {
-            selectServiceAndScroll(selectedNames[0]);
-        } else {
-            selectEl.value = 'Individuelle Anfrage / Sonstiges';
+        if (selectEl) {
+            if (selectedNames.length === 1) {
+                selectServiceAndScroll(selectedNames[0]);
+            } else {
+                selectEl.value = 'Individuelle Anfrage / Sonstiges';
+            }
         }
 
-        const distInfo = computedKm > 0 ? `\nObjektort: ${addrInput.value} (ca. ${computedKm} km ab Löhne)` : (addrInput.value ? `\nObjektort: ${addrInput.value}` : '');
-        const priceText = document.getElementById('price-result').textContent;
+        const currentAddr = addrInput ? addrInput.value.trim() : '';
+        const distInfo = computedKm > 0
+            ? `\nObjektort: ${currentAddr} (ca. ${computedKm} km ab Löhne)`
+            : (currentAddr ? `\nObjektort: ${currentAddr}` : '');
+        const priceEl = document.getElementById('price-result');
+        const priceText = priceEl ? priceEl.textContent : '';
+        const msgEl = document.getElementById('form-message');
 
-        if (selectedNames.length > 0) {
-            document.getElementById('form-message').value =
+        if (msgEl && selectedNames.length > 0) {
+            msgEl.value =
                 `Gewünschte Bereiche:\n- ${selectedNames.join('\n- ')}${distInfo}\nUnverbindliche Preis-Orientierung: ${priceText}`;
         }
 
-        document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+        const contactSection = document.getElementById('kontakt');
+        if (contactSection) {
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+        }
     }
 
     function sendCalcToWhatsApp() {
         const checkboxes = document.querySelectorAll('input[name="calc-service"]:checked');
         const selectedNames = Array.from(checkboxes).map(cb => cb.value);
-        const address = addrInput.value.trim() || 'Löhne';
+        const address = (addrInput && addrInput.value.trim()) ? addrInput.value.trim() : 'Löhne';
         const distPart = computedKm > 0 ? ` (ca. ${computedKm} km ab Löhne)` : '';
-        const price = document.getElementById('price-result').textContent;
+        const priceEl = document.getElementById('price-result');
+        const price = priceEl ? priceEl.textContent : 'nach Absprache';
 
         const serviceList = selectedNames.length > 0 ? selectedNames.join('\n- ') : 'Allgemeine Anfrage';
         const text = `Hallo Mike! Anfrage über deine Website:\n\nBereiche:\n- ${serviceList}\nObjektort: ${address}${distPart}\nPreis-Orientierung: ${price}\n\nWann hättest du Zeit für eine kurze Abstimmung?`;
-        window.open(`https://wa.me/4915750155796?text=${encodeURIComponent(text)}`, '_blank');
+        window.open(`https://wa.me/4915750155796?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     }
 
     // Kontaktformular Versand
-    document.getElementById('contact-form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const nameVal = document.getElementById('form-name').value;
-        const phoneVal = document.getElementById('form-phone').value;
-        const locVal = formLocation.value;
-        const msgVal = document.getElementById('form-message').value;
-        const serviceVal = document.getElementById('form-service').value;
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('form-name').value;
+            const phoneVal = document.getElementById('form-phone').value;
+            const locVal = formLocation ? formLocation.value : '';
+            const msgVal = document.getElementById('form-message').value;
+            const serviceVal = document.getElementById('form-service').value;
 
-        const submitBtn = document.getElementById('submit-btn');
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Sende...';
+            const submitBtn = document.getElementById('submit-btn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Sende...';
+            }
 
-        const formData = {
-            access_key: 4584cbaa-159d-4858-b830-deeeadf822ee,
-            subject: 'Neue Anfrage über GGG-Website! 🌿',
-            Name: nameVal,
-            Telefon: phoneVal,
-            Adresse: locVal,
-            Gewünschter_Service: serviceVal,
-            Nachricht: msgVal || 'Keine Nachricht angegeben'
-        };
+            const formData = {
+                access_key: 4584cbaa-159d-4858-b830-deeeadf822ee,
+                subject: 'Neue Anfrage über GGG-Website! 🌿',
+                Name: nameVal,
+                Telefon: phoneVal,
+                Adresse: locVal,
+                Gewünschter_Service: serviceVal,
+                Nachricht: msgVal || 'Keine Nachricht angegeben'
+            };
 
-        fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(formData)
-        })
-            .then(async (response) => {
-                let json = await response.json();
-                if (response.status === 200) {
-                    document.getElementById('contact-form').classList.add('hidden');
-                    document.getElementById('success-box').classList.remove('hidden');
-                } else {
-                    alert('Fehler beim Senden: ' + json.message);
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = '<span>Anfrage per E-Mail absenden</span>';
-                }
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(formData)
             })
-            .catch(error => {
-                console.error(error);
-                alert('Verbindungsproblem. Bitte nutzen Sie WhatsApp.');
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<span>Anfrage per E-Mail absenden</span>';
-            });
-    });
+                .then(async (response) => {
+                    const json = await response.json();
+                    if (response.ok) {
+                        contactForm.classList.add('hidden');
+                        const successBox = document.getElementById('success-box');
+                        if (successBox) successBox.classList.remove('hidden');
+                    } else {
+                        alert('Fehler beim Senden: ' + (json.message || 'Unbekannter Fehler'));
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = '<span>Anfrage per E-Mail absenden</span><i class="fa-solid fa-paper-plane text-[10px]"></i>';
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error(error);
+                    alert('Verbindungsproblem. Bitte nutzen Sie WhatsApp.');
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<span>Anfrage per E-Mail absenden</span><i class="fa-solid fa-paper-plane text-[10px]"></i>';
+                    }
+                });
+        });
+    }
 
     function resetContactForm() {
-        document.getElementById('contact-form').reset();
-        document.getElementById('success-box').classList.add('hidden');
-        document.getElementById('contact-form').classList.remove('hidden');
+        if (contactForm) {
+            contactForm.reset();
+            contactForm.classList.remove('hidden');
+        }
+        const successBox = document.getElementById('success-box');
+        if (successBox) successBox.classList.add('hidden');
+
         const submitBtn = document.getElementById('submit-btn');
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = '<span>Anfrage per E-Mail absenden</span>';
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>Anfrage per E-Mail absenden</span><i class="fa-solid fa-paper-plane text-[10px]"></i>';
+        }
     }
 
     // Impressum & Datenschutz Modal
     function openLegalModal(type) {
         const modal = document.getElementById('legal-modal');
         const content = document.getElementById('legal-modal-content');
+        if (!modal || !content) return;
+
         if (type === 'impressum') {
             content.innerHTML = `
-                    <h3 class="font-heading font-bold text-lg text-slateDark mb-2">Impressum</h3>
-                    <p><strong>Angaben gemäß § 5 TMG:</strong><br>
-                    GGG – Garten- &amp; Grundstücksservice Giesbrecht<br>
-                    Mike Leon Giesbrecht<br>
-                    Lilienweg 8<br>
-                    32584 Löhne</p>
-                    <p><strong>Kontakt:</strong><br>
-                    Telefon: +49 (0) 1575 0155796<br>
-                    E-Mail: info@ggg-loehne.de</p>
-                    <p><strong>Umsatzsteuer:</strong><br>
-                    Kleinunternehmer gemäß § 19 UStG, daher wird keine Umsatzsteuer ausgewiesen.</p>
-                `;
+                <h3 class="font-heading font-bold text-lg text-slateDark mb-2">Impressum</h3>
+                <p><strong>Angaben gemäß § 5 TMG:</strong><br>
+                GGG – Garten- &amp; Grundstücksservice Giesbrecht<br>
+                Mike Leon Giesbrecht<br>
+                Lilienweg 8<br>
+                32584 Löhne</p>
+                <p><strong>Kontakt:</strong><br>
+                Telefon: +49 (0) 1575 0155796<br>
+                E-Mail: info@ggg-loehne.de</p>
+                <p><strong>Umsatzsteuer:</strong><br>
+                Kleinunternehmer gemäß § 19 UStG, daher wird keine Umsatzsteuer ausgewiesen.</p>
+            `;
         } else {
             content.innerHTML = `
-                    <h3 class="font-heading font-bold text-lg text-slateDark mb-2">Datenschutzerklärung</h3>
-                    <p><strong>1. Verantwortlicher</strong><br>
-                    GGG – Garten- &amp; Grundstücksservice Giesbrecht, Mike Leon Giesbrecht, Lilienweg 8, 32584 Löhne, E-Mail: info@ggg-loehne.de.</p>
-                    <p><strong>2. Kontaktaufnahme</strong><br>
-                    Wenn Sie uns per Kontaktformular, E-Mail oder WhatsApp anfragen, werden Ihre Angaben inklusive der angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.</p>
-                    <p><strong>3. Adresssuche &amp; Entfernungsberechnung</strong><br>
-                    Bei Nutzung der freiwilligen Standort-Suche im Preis-Check werden Ihre eingegebenen Adressdaten zur Ermittlung der Entfernung an die Dienste Photon (Komoot) und OSRM übermittelt.</p>
-                `;
+                <h3 class="font-heading font-bold text-lg text-slateDark mb-2">Datenschutzerklärung</h3>
+                <p><strong>1. Verantwortlicher</strong><br>
+                GGG – Garten- &amp; Grundstücksservice Giesbrecht, Mike Leon Giesbrecht, Lilienweg 8, 32584 Löhne, E-Mail: info@ggg-loehne.de.</p>
+                <p><strong>2. Kontaktaufnahme</strong><br>
+                Wenn Sie uns per Kontaktformular, E-Mail oder WhatsApp anfragen, werden Ihre Angaben inklusive der angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.</p>
+                <p><strong>3. Adresssuche &amp; Entfernungsberechnung</strong><br>
+                Bei Nutzung der freiwilligen Standort-Suche im Preis-Check werden Ihre eingegebenen Adressdaten zur Ermittlung der Entfernung an die Dienste Photon (Komoot) und OSRM übermittelt.</p>
+            `;
         }
         modal.classList.remove('hidden');
     }
-    function closeLegalModal() { document.getElementById('legal-modal').classList.add('hidden'); }
+
+    function closeLegalModal() {
+        const modal = document.getElementById('legal-modal');
+        if (modal) modal.classList.add('hidden');
+    }
 </script>
 </body>
 </html>
